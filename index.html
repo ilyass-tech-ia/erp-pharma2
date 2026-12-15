@@ -300,6 +300,12 @@ function initSupabaseFromStorage(){
   const key = localStorage.getItem('supabase_key')||'';
   document.getElementById('sbUrl').value = url;
   document.getElementById('sbKey').value = key;
+  // تشخيص: إذا كان الربط محفوظا لكن المكتبة لم تتحمل، لا تقُل محلي فقط، بل أظهر السبب
+  if(url && key && !window.supabase){
+    document.getElementById('sbStatus').innerHTML = 'الربط محفوظ في هذا المتصفح، لكن مكتبة Supabase لم تتحمل من الإنترنت. حدّث الصفحة مرة واحدة، وتحقق من الإنترنت. لم يُمسح شيء.';
+    document.getElementById('dbBadge').textContent = 'محفوظ لكن غير متصل • أعد تحميل الصفحة';
+    return;
+  }
   if(url && key && window.supabase){
     try{
       supabaseClient = window.supabase.createClient(url, key);
@@ -323,6 +329,9 @@ function saveSupabase(){
   toast('تم حفظ إعدادات Supabase والاتصال');
 }
 function disconnectSupabase(){
+  // حماية من المسح بالخطأ: هذا هو الزر الوحيد في كل الكود الذي يمسح الربط. لا يُستدعى أبدا عند تغيير الكود.
+  // لذلك أضفنا تأكيدا هنا، حتى لا يُمسح الربط بضغطة خاطئة بجانب زر تحديث من السيستم.
+  if(!confirm('هل تريد فعلا قطع الاتصال مع Supabase؟\nسيتم مسح رابط ومفتاح Supabase من هذا المتصفح فقط، وسيعود الموقع للوضع المحلي.\nالبيانات المحلية لن تُمسح.')) return;
   localStorage.removeItem('supabase_url'); localStorage.removeItem('supabase_key');
   supabaseClient=null;
   document.getElementById('sbUrl').value=''; document.getElementById('sbKey').value='';
