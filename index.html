@@ -1,3 +1,23 @@
+<!-- ============================================================
+  ERP Pharma - Collections | ai 1
+  ------------------------------------------------------------
+  ملف واحد: index.html
+  - HTML : هيكل الواجهات
+  - CSS  : التصميم داخل <style>
+/* ============================================================
+   CSS: التصميم فقط - لا يغيّر المنطق
+   - .topbar : الشريط العلوي
+   - #sidebar : القائمة الجانبية
+   - .card / .btn / .counter : البطاقات والأزرار والعدادات
+   - table.compact : جدول الإيصالات
+   لتغيير الألوان عدّل هنا فقط، لا تلمس JavaScript.
+   ============================================================ */
+  - JS   : كل المنطق داخل <script> في الأسفل
+  - التعليقات في هذا الملف للمراجعة والتطوير اليدوي فقط،
+    لا تظهر للمستخدم داخل الموقع.
+  - لا تضع المفتاح في هذا الملف أبدا.
+  - للتعديل: ابحث عن اسم الدالة بالتعليق ---- اسم الدالة ----
+  ============================================================ -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,869 +28,845 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#eef2f7;font-family:Tahoma,Arial,sans-serif;color:#111827;padding:0 0 40px}
-a{color:#2563eb}
-.topbar{background:#111827;color:#fff;padding:16px 14px 14px;position:sticky;top:0;z-index:20}
-.topbar h1{margin:0;font-size:22px;line-height:1.3}
-.topbar p{margin:6px 0 0;font-size:13px;opacity:.85}
-.badge{display:inline-block;background:#22c55e;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:bold;margin-top:8px}
-.badge.off{background:#f59e0b}
-.wrap{max-width:920px;margin:0 auto;padding:12px}
-.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);border:1px solid #e5e7eb}
-.card h2{margin:0 0 10px;font-size:17px}
-.card h3{margin:12px 0 8px;font-size:15px}
-.muted{color:#6b7280;font-size:13px;line-height:1.6}
-.counters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.counter{background:#f8fafc;border:1px solid #e5e7eb;border-radius:12px;padding:12px;text-align:center}
-.counter b{display:block;font-size:26px;line-height:1.1}
-.counter span{font-size:12px;color:#6b7280}
-label{display:block;font-size:13px;font-weight:bold;margin:10px 0 6px}
-input,select,textarea{width:100%;padding:13px 12px;border:1px solid #d1d5db;border-radius:12px;font-family:Tahoma;font-size:15px;background:#fff;outline:none}
-input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+body{margin:0;background:#f2f3f5;font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:#1c1c1c;font-size:14px;line-height:1.5}
+.topbar{background:#fff;border-bottom:1px solid #d9dce1;padding:10px 12px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px}
+.menu-btn{width:40px;height:40px;flex:0 0 40px;border:1px solid #d9dce1;background:#fff;border-radius:6px;font-size:20px;cursor:pointer}
+.top-title{flex:1;min-width:0}
+.top-title h1{margin:0;font-size:18px;font-weight:700}
+.top-title p{margin:2px 0 0;font-size:12px;color:#666}
+.top-status{display:flex;gap:6px}
+.badge{display:inline-block;background:#f2f3f5;border:1px solid #d9dce1;padding:3px 8px;border-radius:4px;font-size:11px}
+.badge.off{background:#fff8e1;border-color:#e8c547;color:#6b4e00}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;z-index:40}
+#overlay.show{display:block}
+#sidebar{position:fixed;top:0;right:0;width:264px;max-width:86vw;height:100%;background:#fff;border-left:1px solid #d9dce1;transform:translateX(105%);transition:transform .18s ease;z-index:50;display:flex;flex-direction:column}
+#sidebar.open{transform:translateX(0)}
+.side-head{padding:14px;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center}
+.side-head b{font-size:16px}
+.side-head button{border:1px solid #d9dce1;background:#fff;border-radius:6px;width:32px;height:32px;cursor:pointer}
+.side-nav{flex:1;overflow:auto;padding:6px 0}
+.side-link{display:block;width:100%;text-align:right;padding:12px 14px;background:#fff;border:none;border-bottom:1px solid #f0f0f0;font-family:Tahoma;font-size:15px;cursor:pointer}
+.side-link.active{background:#eef2f7;font-weight:700;border-right:3px solid #1f4e79}
+.side-foot{padding:12px 14px;border-top:1px solid #e5e7eb;font-size:13px}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.card{background:#fff;border:1px solid #d9dce1;border-radius:6px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:16px;padding-bottom:8px;border-bottom:1px solid #eee}
+.muted{color:#666;font-size:13px;line-height:1.6}
+.counters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.counter{background:#fafafa;border:1px solid #e5e7eb;border-radius:6px;padding:12px;text-align:center}
+.counter b{display:block;font-size:24px}
+.counter span{font-size:12px;color:#666}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px;color:#333}
+input,select{width:100%;padding:10px 11px;border:1px solid #cbd0d6;border-radius:6px;font-family:Tahoma;font-size:15px;background:#fff;outline:none}
+input:focus{border-color:#1f4e79}
 .row3{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.row3>div,.row2>div{min-width:0}
-.btn{width:100%;padding:14px 10px;border:none;border-radius:12px;font-family:Tahoma;font-size:15px;font-weight:bold;cursor:pointer}
-.btn:active{transform:scale(.98)}
-.btn-black{background:#111827;color:#fff}
-.btn-blue{background:#2563eb;color:#fff}
-.btn-green{background:#16a34a;color:#fff}
-.btn-red{background:#ef4444;color:#fff}
-.btn-outline{background:#fff;color:#111827;border:1.5px solid #d1d5db}
-.btn-small{padding:10px 8px;font-size:14px}
-.btn-mini{padding:9px 10px;font-size:13px;width:auto;min-width:78px}
+.btn{width:100%;padding:11px 10px;border:1px solid transparent;border-radius:6px;font-family:Tahoma;font-size:14px;font-weight:700;cursor:pointer}
+.btn-black{background:#1f4e79;color:#fff}
+.btn-blue{background:#1f4e79;color:#fff}
+.btn-green{background:#2e7d32;color:#fff}
+.btn-red{background:#b42318;color:#fff}
+.btn-outline{background:#fff;color:#222;border-color:#cbd0d6}
+.btn-small{padding:9px 8px}
+.btn-mini{padding:6px 8px;font-size:13px;width:auto;min-width:56px}
 .flex{display:flex;gap:8px}
 .flex>*{flex:1}
-.upload-box{border:1.5px dashed #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc}
-.total-bar{background:#111827;color:#fff;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.total-bar b{font-size:20px}
-.receipt{border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
-.receipt.green{border-right:6px solid #16a34a}
-.receipt.yellow{border-right:6px solid #f59e0b}
-.receipt.red{border-right:6px solid #ef4444}
-.receipt-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.amount{font-size:20px;font-weight:bold}
-.date{font-size:12px;color:#6b7280}
-.pill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:bold}
-.pill.green{background:#dcfce7;color:#166534}
-.pill.yellow{background:#fef3c7;color:#92400e}
-.pill.red{background:#fee2e2;color:#991b1b}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;font-size:13px;line-height:1.6}
-.grid2 div{background:#f8fafc;border-radius:10px;padding:8px 10px}
-.grid2 small{display:block;color:#6b7280;font-size:11px}
-.explain{font-size:13px;line-height:1.7;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:9px 10px;margin-bottom:10px}
-.explain.green{background:#f0fdf4;border-color:#bbf7d0}
-.explain.red{background:#fef2f2;border-color:#fecaca}
-.confirmed-item{display:flex;justify-content:space-between;gap:8px;padding:11px 10px;border-bottom:1px solid #f1f5f9;font-size:14px;line-height:1.5}
-.confirmed-item:last-child{border-bottom:none}
-.empty{text-align:center;color:#9ca3af;padding:18px 10px;font-size:14px}
+.upload-box{border:1px dashed #b8bec6;border-radius:6px;padding:12px;background:#fafafa}
+.total-bar{background:#f8f9fa;border:1px solid #e5e7eb;border-radius:6px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.total-bar b{font-size:18px}
+.pill{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;border:1px solid #e5e7eb}
+.pill.green{background:#e6f4ea;color:#1b5e20;border-color:#c8e6c9}
+.pill.yellow{background:#fff8e1;color:#6b4e00;border-color:#ffe082}
+.pill.red{background:#fdecea;color:#7a1a12;border-color:#f5c6cb}
+.explain{font-size:13px;line-height:1.7;background:#fff8e1;border:1px solid #ffe082;border-radius:6px;padding:8px 10px;margin-bottom:10px}
+.explain.green{background:#e6f4ea;border-color:#c8e6c9}
+.confirmed-item{display:flex;justify-content:space-between;gap:8px;padding:10px 8px;border-bottom:1px solid #f0f0f0;font-size:14px;line-height:1.5}
+.empty{text-align:center;color:#999;padding:16px 10px;font-size:14px}
 details{font-size:13px}
-details summary{cursor:pointer;font-weight:bold;padding:6px 0}
-pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:12px;overflow:auto;font-size:11px;line-height:1.6;direction:ltr;text-align:left}
-.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 16px;border-radius:999px;font-size:14px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92%;text-align:center;display:none}
-.clean-preview{font-size:12px;color:#059669;font-weight:bold;margin-top:4px}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
+pre{background:#1f2937;color:#e5e7eb;padding:12px;border-radius:6px;overflow:auto;font-size:11px;line-height:1.6;direction:ltr;text-align:left}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1c1c1c;color:#fff;padding:10px 14px;border-radius:6px;font-size:14px;z-index:99;max-width:92%;text-align:center;display:none}
+.clean-preview{font-size:12px;color:#2e7d32;font-weight:700;margin-top:4px}
 .search-input{margin-bottom:10px}
-@media(max-width:600px){
-.row3{grid-template-columns:1fr 1fr}
-.row3>div:last-child{grid-column:1/-1}
-.counters{grid-template-columns:1fr 1fr 1fr}
-.counter b{font-size:22px}
-.topbar h1{font-size:20px}
-.btn-mini{min-width:70px}
-.grid2{grid-template-columns:1fr}
-}
+.view{display:none}
+.view.active{display:block}
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.home-action{background:#fff;border:1px solid #d9dce1;border-radius:6px;padding:14px 8px;text-align:center;cursor:pointer}
+.home-action b{display:block;font-size:15px}
+.home-action span{font-size:12px;color:#555}
+.home-action.primary{background:#1f4e79;color:#fff;border-color:#1f4e79}
+.home-action.primary span{color:#dbe7f0}
+.today-box{background:#f8f9fa;border:1px solid #e5e7eb;border-radius:6px;padding:10px;margin-top:10px;font-size:13px;line-height:1.7}
+.live-box{border:1px solid #d9dce1;background:#fafafa;border-radius:6px;padding:10px;margin-top:10px;font-size:13px;line-height:1.7}
+.live-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #eee;align-items:center}
+.live-row:last-child{border-bottom:none}
+.live-row small{color:#666}
+.live-title{font-weight:700;margin-bottom:6px}
+.kbd-hint{font-size:12px;color:#666;margin:10px 0 0;text-align:center}
+.compact-wrap{overflow-x:auto;border:1px solid #e5e7eb;border-radius:6px}
+table.compact{width:100%;border-collapse:collapse;min-width:580px;font-size:13.5px}
+table.compact thead th{background:#f8f9fa;text-align:right;padding:8px 9px;border-bottom:1px solid #e5e7eb;font-size:12.5px;color:#444;white-space:nowrap}
+table.compact tbody td{padding:7px 9px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+table.compact tbody tr{cursor:pointer}
+table.compact tbody tr:nth-child(even){background:#fcfcfc}
+table.compact tbody tr:hover{background:#eef2f7}
+table.compact tbody tr.selected{background:#e3edf7 !important;outline:2px solid #1f4e79;outline-offset:-2px}
+table.compact .amt{font-weight:700;white-space:nowrap}
+table.compact .pharm{font-weight:700;line-height:1.3}
+table.compact .pharm small{display:block;font-weight:400;color:#666;font-size:11.5px}
+table.compact .actions{white-space:nowrap}
+.detail-row td{background:#fff8e1 !important;font-size:12.5px;line-height:1.7;color:#333}
+.view-toggle{display:flex;gap:6px;margin-bottom:10px}
+.view-toggle button{flex:1;padding:8px;border:1px solid #d9dce1;background:#fff;border-radius:6px;font-family:Tahoma;font-size:13px;cursor:pointer}
+.view-toggle button.active{background:#1f4e79;color:#fff;border-color:#1f4e79;font-weight:700}
+.live-suggest{border:1px solid #d9dce1;background:#fff;border-radius:6px;padding:7px 9px;font-family:Tahoma;font-size:13px;cursor:pointer;min-width:70px}
+.live-suggest:focus{outline:2px solid #1f4e79;background:#e3edf7}
+.phone-chip{display:inline-block;background:#eef2f7;border:1px solid #cbd0d6;border-radius:20px;padding:4px 10px;margin:2px;font-size:13px;cursor:pointer;font-family:Tahoma}
+.phone-chip:hover,.phone-chip:focus{background:#1f4e79;color:#fff;outline:none}
+.cand-chip{display:inline-block;background:#fff;border:1px solid #d9dce1;border-radius:6px;padding:5px 8px;margin:2px;font-size:12.5px;cursor:pointer}
+.cand-chip:hover{background:#eef2f7}
+.batch-bar{display:flex;gap:8px;margin-bottom:10px}
+.batch-bar button{flex:1}
+@media(max-width:600px){.row3{grid-template-columns:1fr}.counters{grid-template-columns:1fr 1fr 1fr}.counter b{font-size:20px}.top-title h1{font-size:16px}.top-title p{display:none}}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <h1>ERP Pharma — Collections</h1>
-  <p>نظام تحصيل الصيدليات • مطابقة بالهاتف + الفاتورة • تصدير يومي وشهري</p>
-  <span id="dbBadge" class="badge off">وضع محلي • localStorage</span>
-  <span id="syncBadge" class="badge" style="background:#2563eb;display:none">Supabase متصل</span>
-</div>
-
-<div class="wrap">
-
-  <!-- SUPABASE -->
-  <div class="card">
-    <h2>⚙️ إعداد قاعدة البيانات — Supabase (اختياري)</h2>
-    <p class="muted">إذا لم تدخل بيانات Supabase، سيعمل النظام كاملاً على localStorage بنفس البنية، وسيبقى محفوظاً في المتصفح. إذا أدخلتها، سيتم المزامنة مع Supabase تلقائياً.</p>
-    <label>Supabase URL</label>
-    <input id="sbUrl" placeholder="https://xxxx.supabase.co">
-    <label>Supabase Anon Key</label>
-    <input id="sbKey" placeholder="eyJhbGciOi..." type="password">
-    <div class="flex" style="margin-top:12px">
-      <button class="btn btn-blue" onclick="saveSupabase()">حفظ واتصال</button>
-      <button class="btn btn-outline" onclick="disconnectSupabase()">استخدام محلي فقط</button>
-      <button class="btn btn-black" onclick="loadFromSupabase();toast('تم التحديث من السيستم')">↻ تحديث من السيستم</button>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <div class="top-title" onclick="adminTap()" style="cursor:pointer" title="ERP Pharma"><h1>تحصيل الصيدليات</h1><p>ERP Pharma — Collections</p></div>
+  <div class="top-status"><span id="dbBadge" class="badge off">محلي</span><span id="syncBadge" class="badge" style="display:none">متصل</span></div>
+</header>
+<div id="overlay" onclick="closeSidebar()"></div>
+<aside id="sidebar">
+  <div class="side-head"><b>القائمة</b><button onclick="closeSidebar()">✕</button></div>
+  <nav class="side-nav">
+    <button class="side-link active" data-view="home" onclick="showView('home')">الرئيسية</button>
+    <button class="side-link" data-view="receipt" onclick="showView('receipt')">إيصال جديد</button>
+    <button class="side-link" data-view="contacts" onclick="showView('contacts')">الصيدليات</button>
+    <button class="side-link" data-view="invoices" onclick="showView('invoices')">الفواتير</button>
+    <button class="side-link" data-view="confirmed" onclick="showView('confirmed')">المؤكدة والتصدير</button>
+    <!-- الإعداد مخفي: يفتح برمز فقط -->
+  </nav>
+  <div class="side-foot"><div>الصيدليات: <b id="sideContacts">0</b> • الفواتير: <b id="sideInvoices">0</b></div></div>
+</aside>
+<main class="wrap">
+  <div <!-- الواجهة 1: الرئيسية - عدادات وملخص اليوم -->
+<div id="view-home" class="view active">
+    <div class="card"><h2>لوحة التحكم</h2>
+      <div class="counters"><div class="counter"><b id="cContacts">0</b><span>الصيدليات</span></div><div class="counter"><b id="cInvoices">0</b><span>الفواتير<br><span id="cInvoicesOpen"></span></span></div><div class="counter"><b id="cConfirmed">0</b><span>المؤكدة</span></div></div>
+      <div class="today-box" id="homeTodayBox">—</div>
+      <div class="home-grid">
+        <div class="home-action primary" onclick="showView('receipt')"><b>إيصال جديد</b><span>إدخال ومطابقة</span></div>
+        <div class="home-action" onclick="showView('confirmed')"><b>المؤكدة</b><span>وتصدير اليوم</span></div>
+        <div class="home-action" onclick="showView('contacts')"><b>الصيدليات</b><span>إضافة حساب</span></div>
+        <div class="home-action" onclick="showView('invoices')"><b>الفواتير</b><span>رفع وعرض</span></div>
+      </div>
     </div>
-    <p id="sbStatus" class="muted" style="margin-top:10px">لم يتم ربط Supabase بعد. البيانات محفوظة محلياً بمفتاح <b>pharmaDB</b>.</p>
-    <details>
-      <summary>عرض كود SQL لإنشاء الجداول في Supabase (انسخه مرة واحدة)</summary>
-      <pre id="sqlCode">-- انسخ هذا في SQL Editor في Supabase ثم Run
+  </div>
+  <div <!-- الواجهة 2: الإيصال - أهم واجهة: إدخال + بحث حي + جدول الإيصالات -->
+<div id="view-receipt" class="view">
+    <div class="card"><h2>إيصال جديد</h2>
+      <div class="row3">
+        <div><label>تاريخ الإيصال</label><input type="date" id="rDate"></div>
+        <div><label>المبلغ MRU</label><input type="number" id="rAmount" placeholder="12500" inputmode="numeric"></div>
+        <div><label>رقم الهاتف <span style="font-weight:400;color:#666">(اختياري)</span></label><input type="tel" id="rPhone" placeholder="36541234" inputmode="numeric" autocomplete="off"><div id="cleanPreview" class="clean-preview"></div></div>
+      </div>
+      <div id="liveBox" class="live-box"><div class="live-title">المرشحون</div><div id="liveResults" class="muted">—</div></div>
+      <button class="btn btn-black" style="margin-top:10px;font-size:16px;padding:13px" onclick="addReceipt()">إضافة</button>
+      <button class="btn btn-outline" style="margin-top:8px" onclick="addAmountOnly()">إضافة بالمبلغ فقط</button>
+      <div id="lastMatchHint" class="muted"></div>
+      <div class="kbd-hint">Tab تنقل • ↑ ↓ اختيار • O تأكيد • N حذف • Enter إضافة</div>
+    </div>
+    <div class="card"><h2>إيصالات اليوم</h2>
+      <div class="view-toggle"><button id="btnCompact" class="active" onclick="setTableMode('compact')">مضغوط</button><button id="btnDetailed" onclick="setTableMode('detailed')">مفصل</button></div>
+      <input class="search-input" id="searchReceipts" placeholder="بحث: صيدلية، هاتف، مبلغ..." oninput="renderReceipts()">
+      <div class="total-bar"><span id="receiptsTitle">إيصالات هذا اليوم</span><b id="total10">0 MRU</b></div>
+      <div class="batch-bar"><button class="btn btn-green btn-small" onclick="approveAllExact()">تأكيد المطابق</button><button class="btn btn-outline btn-small" onclick="approveAllClose()">تأكيد القريب</button></div>
+      <div id="receiptsList"></div>
+    </div>
+  </div>
+  <div <!-- الواجهة 3: الصيدليات - رفع CSV + إضافة يدوية -->
+<div id="view-contacts" class="view">
+    <div class="card"><h2>إضافة حساب</h2>
+      <label>رقم الهاتف</label><input id="nPhone" placeholder="36541234" inputmode="numeric"><div id="nCleanPreview" class="clean-preview"></div>
+      <label>اسم الصيدلية *</label><input id="nPharmacy" placeholder="اسم الصيدلية">
+      <label>اسم المالك (اختياري)</label><input id="nOwner" placeholder="—">
+      <button class="btn btn-black" style="margin-top:12px" onclick="saveNewAccount()">حفظ</button>
+    </div>
+    <div class="card"><h2>رفع جهات الاتصال — CSV</h2><div class="upload-box"><input type="file" id="contactsFile" accept=".csv,.txt"></div><div id="contactsPreview" class="muted" style="margin-top:8px"></div><div class="flex" style="margin-top:12px"><button class="btn btn-outline btn-small" onclick="downloadContactsTemplate()">نموذج جهات الاتصال</button></div></div>
+    <div class="card"><h2>الصيدليات</h2><div id="contactsList"></div></div>
+  </div>
+  <div <!-- الواجهة 4: الفواتير - رفع Excel + قائمة الفواتير -->
+<div id="view-invoices" class="view">
+    <div class="card"><h2>رفع الفواتير — Excel</h2>
+      <div class="upload-box" style="margin-top:10px"><input type="file" id="invoicesFile" accept=".xlsx,.xls,.csv"></div><div id="invoicesPreview" class="muted" style="margin-top:8px"></div><div class="flex" style="margin-top:12px"><button class="btn btn-outline btn-small" onclick="downloadInvoicesTemplate()">نموذج الفواتير</button></div>
+    </div>
+    <div class="card"><h2>الفواتير — آخر 20</h2><input class="search-input" id="searchInvoices" placeholder="بحث: صيدلية، رقم فاتورة..." oninput="renderInvoicesList()"><div id="invoicesList"></div></div>
+  </div>
+  <div <!-- الواجهة 5: المؤكدات - العمليات التي تم تأكيدها + تصدير -->
+<div id="view-confirmed" class="view">
+    <div class="card"><h2>المؤكدة — آخر 10</h2><div id="confirmedList"></div></div>
+    <div class="card"><h2>التصدير — Excel</h2><div class="flex" style="flex-direction:column"><button class="btn btn-green" onclick="exportToday()">تصدير اليوم</button><button class="btn btn-blue" onclick="exportThisMonth()">تصدير هذا الشهر</button><button class="btn btn-black" onclick="exportAllConfirmed()">تصدير الكل</button></div><p id="exportInfo" class="muted" style="margin-top:10px"></p></div>
+  </div>
+  <div <!-- الواجهة 6: الإدارة - مقفلة برمز، فيها Supabase و SQL ومسح البيانات -->
+<div id="view-settings" class="view">
+    <div class="card" id="adminLockCard"><h2>الإدارة</h2>
+      <p class="muted">هذه المنطقة مقفلة. أدخل رمز الإدارة للمتابعة.</p>
+      <label>رمز الإدارة</label><input id="adminPinInput" type="password" inputmode="numeric" placeholder="••••" autocomplete="off">
+      <button class="btn btn-black" style="margin-top:12px" onclick="unlockAdmin()">فتح الإدارة</button>
+      <p class="muted" style="margin-top:10px">الرمز الافتراضي: <b>1234</b> — غيّره بعد أول دخول من داخل الإدارة.</p>
+      <p id="adminLockMsg" class="muted"></p>
+    </div>
+    <div id="adminPanel" style="display:none">
+    <div class="card"><h2>Supabase</h2>
+      <p class="muted" id="sbStatusAdmin">—</p>
+      <div style="background:#f8f9fa;border:1px solid #e5e7eb;border-radius:6px;padding:10px;font-size:13px;line-height:1.8">
+        <div>الحالة: <b id="sbStateLabel">—</b></div>
+        <div>الرابط: <span id="sbUrlMasked">—</span></div>
+        <div>المفتاح: <span>•••••••• مخفي</span></div>
+      </div>
+      <div class="flex" style="margin-top:12px"><button class="btn btn-blue" onclick="toggleSbEdit()">تغيير إعدادات الاتصال</button><button class="btn btn-outline" onclick="lockAdmin()">قفل الإدارة</button></div>
+      <div id="sbEditBox" style="display:none;margin-top:12px">
+        <label>Supabase URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co" autocomplete="off">
+        <label>Supabase Anon Key (القابل للنشر فقط)</label><input id="sbKey" placeholder="الصق المفتاح الجديد هنا" type="password" autocomplete="off">
+        <div class="flex" style="margin-top:12px"><button class="btn btn-blue" onclick="saveSupabase()">حفظ واتصال</button><button class="btn btn-outline" onclick="disconnectSupabase()">محلي فقط</button></div>
+        <p class="muted" style="margin-top:8px">المفتاح القديم لا يظهر أبدا. لتغييره الصق الجديد هنا. لا تستخدم المفتاح السري.</p>
+      </div>
+      <p id="sbStatus" class="muted" style="margin-top:10px">—</p>
+      <details><summary>SQL — إنشاء الجداول</summary><pre id="sqlCode">-- ERP Pharma — Supabase SQL
+-- نفّذ هذا الكود مرة واحدة في Supabase &gt; SQL Editor
 create table if not exists pharmacies (
   id uuid primary key default gen_random_uuid(),
-  pharmacy_name text,
-  owner_name text,
-  phone_cleaned text unique,
+  name text not null,
+  phone_cleaned text not null unique,
   phone_raw text,
+  owner_name text,
   created_at timestamptz default now()
 );
 create table if not exists invoices (
   id text primary key,
-  pharmacy_name text,
-  amount numeric,
-  date date,
-  paid boolean default false
+  pharmacy_name text not null,
+  amount numeric not null,
+  date date not null,
+  paid boolean default false,
+  created_at timestamptz default now()
 );
 create table if not exists receipts (
-  id uuid primary key default gen_random_uuid(),
-  date date,
-  amount numeric,
+  id text primary key,
+  date date not null,
+  amount numeric not null,
   phone_raw text,
   phone_cleaned text,
   pharmacy_name text,
   invoice_id text,
   match_type text,
   status text,
-  confirmed_at timestamptz,
+  explanation text,
   created_at timestamptz default now()
 );
--- لتفعيل القراءة والكتابة من المتصفح (للتجربة):
+create table if not exists confirmed (
+  id text primary key,
+  date date,
+  amount numeric,
+  phone_raw text,
+  phone_cleaned text,
+  pharmacy_name text,
+  invoice_id text,
+  close_note text,
+  confirmed_at timestamptz
+);
+-- RLS (للتطوير)
 alter table pharmacies enable row level security;
 alter table invoices enable row level security;
 alter table receipts enable row level security;
-create policy "allow all" on pharmacies for all using (true) with check (true);
-create policy "allow all" on invoices for all using (true) with check (true);
-create policy "allow all" on receipts for all using (true) with check (true);</pre>
-      <button class="btn btn-outline btn-small" onclick="copySQL()">نسخ كود SQL</button>
-    </details>
-  </div>
-
-  <!-- COUNTERS -->
-  <div class="card">
-    <h2>📊 لوحة الأرقام</h2>
-    <div class="counters">
-      <div class="counter"><b id="cContacts">0</b><span>جهات الاتصال<br>الصيدليات</span></div>
-      <div class="counter"><b id="cInvoices">0</b><span>الفواتير<br><span id="cInvoicesOpen"></span></span></div>
-      <div class="counter"><b id="cConfirmed">0</b><span>المؤكدة<br>إجمالي</span></div>
+alter table confirmed enable row level security;
+drop policy if exists "allow anon all" on pharmacies;
+create policy "allow anon all" on pharmacies for all to anon using (true) with check (true);
+drop policy if exists "allow anon all" on invoices;
+create policy "allow anon all" on invoices for all to anon using (true) with check (true);
+drop policy if exists "allow anon all" on receipts;
+create policy "allow anon all" on receipts for all to anon using (true) with check (true);
+drop policy if exists "allow anon all" on confirmed;
+create policy "allow anon all" on confirmed for all to anon using (true) with check (true);</pre><button class="btn btn-outline btn-small" onclick="copySQL()">نسخ SQL</button></details>
     </div>
-    <div class="flex" style="margin-top:12px">
-      <button class="btn btn-black" onclick="exportDatabase()">⬇ Export Database</button>
-      <button class="btn btn-outline" onclick="clearAll()" style="color:#ef4444;border-color:#fecaca">🗑 Clear All</button>
+    <div class="card"><h2>رمز الإدارة</h2>
+      <label>الرمز الجديد</label><input id="newPin1" type="password" inputmode="numeric" placeholder="4 أرقام على الأقل">
+      <label>تأكيد الرمز الجديد</label><input id="newPin2" type="password" inputmode="numeric" placeholder="أعد كتابة الرمز">
+      <button class="btn btn-black" style="margin-top:12px" onclick="changePin()">تغيير الرمز</button>
     </div>
-    <p class="muted" style="margin-top:8px">العدادات تتحدث تلقائياً بعد كل إضافة أو تأكيد أو حذف.</p>
-  </div>
-
-  <!-- INITIAL SETUP -->
-  <div class="card">
-    <h2>1️⃣ الإعداد الأولي — مرة واحدة فقط</h2>
-    <h3>📄 رفع ملف الفواتير Excel</h3>
-    <p class="muted">العمود 1 = رقم الفاتورة &nbsp;|&nbsp; العمود 2 = اسم الصيدلية &nbsp;|&nbsp; العمود 3 = المبلغ &nbsp;|&nbsp; العمود 4 = التاريخ. سيتم حفظها بـ paid = false.</p>
-    <div class="upload-box">
-      <input type="file" id="invoicesFile" accept=".xlsx,.xls,.csv">
-      <p class="muted" style="margin:8px 0 0">اختر ملف Excel للفواتير، سيتم استيراده فوراً.</p>
-    </div>
-    <div id="invoicesPreview" class="muted" style="margin-top:8px"></div>
-
-    <h3>📞 رفع ملف جهات الاتصال CSV</h3>
-    <p class="muted">كل سطر = <b>اسم المالك ، الهاتف ، اسم الصيدلية</b><br>مثال: أحمد ولد محمد , 36541234 , صيدلية النور</p>
-    <div class="upload-box">
-      <input type="file" id="contactsFile" accept=".csv,.txt">
-      <p class="muted" style="margin:8px 0 0">اختر ملف CSV، سيتم تنظيف الهواتف تلقائياً وحفظها.</p>
-    </div>
-    <div id="contactsPreview" class="muted" style="margin-top:8px"></div>
-
-    <div class="flex" style="margin-top:12px">
-      <button class="btn btn-outline btn-small" onclick="downloadInvoicesTemplate()">تحميل نموذج فواتير</button>
-      <button class="btn btn-outline btn-small" onclick="downloadContactsTemplate()">تحميل نموذج جهات اتصال</button>
+    <div class="card"><h2>البيانات</h2><div class="flex" style="margin-top:12px"><button class="btn btn-black" onclick="exportDatabase()">تصدير قاعدة البيانات</button><button class="btn btn-outline" onclick="clearAllProtected()" style="color:#b42318;border-color:#f5c6cb">مسح الكل</button></div><p class="muted" style="margin-top:8px">مسح الكل يطلب الرمز مرة أخرى وتأكيدا ثانيا.</p></div>
     </div>
   </div>
-
-  <!-- QUICK RECEIPT -->
-  <div class="card" style="border:2px solid #111827">
-    <h2>2️⃣ إدخال إيصال جديد — سريع</h2>
-    <div class="row3">
-      <div>
-        <label>التاريخ Date</label>
-        <input type="date" id="rDate">
-      </div>
-      <div>
-        <label>المبلغ MRU</label>
-        <input type="number" id="rAmount" placeholder="مثال: 12500" inputmode="numeric">
-      </div>
-      <div>
-        <label>رقم الهاتف Phone</label>
-        <input type="tel" id="rPhone" placeholder="+222 36541234" inputmode="numeric" autocomplete="off">
-        <div id="cleanPreview" class="clean-preview"></div>
-      </div>
-    </div>
-    <button class="btn btn-black" style="margin-top:12px;font-size:17px;padding:16px" onclick="addReceipt()">Match + Add • مطابقة + إضافة</button>
-    <p class="muted" style="text-align:center;margin:8px 0 0">اضغط Enter في حقل الهاتف للمطابقة الفورية. سيتم مسح المبلغ والهاتف بعد الإضافة.</p>
-    <div id="lastMatchHint" class="muted"></div>
-  </div>
-
-  <!-- TODAY LIST -->
-  <div class="card">
-    <h2>📋 قائمة اليوم — آخر 10 إيصالات</h2>
-    <input class="search-input" id="searchReceipts" placeholder="🔍 بحث في الإيصالات: اسم صيدلية، هاتف، مبلغ..." oninput="renderReceipts()">
-    <div class="total-bar"><span>مجموع المعروض (10)</span><b id="total10">0 MRU</b></div>
-    <div id="receiptsList"></div>
-  </div>
-
-  <!-- CONFIRMED -->
-  <div class="card">
-    <h2>✅ العمليات المؤكدة — آخر 10</h2>
-    <div id="confirmedList"></div>
-  </div>
-
-  <!-- ADD NEW ACCOUNT -->
-  <div class="card" style="border:2px solid #2563eb">
-    <h2>➕ إضافة حساب جديد — بعد معرفة اسم الصيدلية</h2>
-    <p class="muted">هذه هي الطريقة الأساسية لبناء قاعدة البيانات: بعد أن تعرف اسم صيدلية جديدة وهاتفها، أضفها هنا مرة واحدة، وسيتعرف عليها النظام تلقائياً في المرة القادمة.</p>
-    <label>رقم الهاتف Phone Number</label>
-    <input id="nPhone" placeholder="+222 36..." inputmode="numeric">
-    <div id="nCleanPreview" class="clean-preview"></div>
-    <label>اسم المالك Owner Name</label>
-    <input id="nOwner" placeholder="مثال: أحمد ولد محمد">
-    <label>اسم الصيدلية Pharmacy Name</label>
-    <input id="nPharmacy" placeholder="مثال: صيدلية النور — إذا تركته فارغاً سنستخدم اسم المالك">
-    <button class="btn btn-black" style="margin-top:12px" onclick="saveNewAccount()">Save New Account • حفظ حساب جديد</button>
-    <div id="contactsList" style="margin-top:14px"></div>
-  </div>
-
-  <!-- EXPORT -->
-  <div class="card">
-    <h2>📤 التصدير اليومي والشهري — Excel</h2>
-    <p class="muted">الأعمدة: Date | Amount | Phone | Pharmacy Name | Invoice ID | Match Type | Confirmed At</p>
-    <div class="flex" style="flex-direction:column">
-      <button class="btn btn-green" onclick="exportToday()">📅 Export Today • تصدير اليوم</button>
-      <button class="btn btn-blue" onclick="exportThisMonth()">🗓 Export This Month • تصدير هذا الشهر</button>
-      <button class="btn btn-black" onclick="exportAllConfirmed()">📁 Export All Confirmed • تصدير كل المؤكد</button>
-    </div>
-    <p id="exportInfo" class="muted" style="margin-top:10px"></p>
-  </div>
-
-  <p class="muted" style="text-align:center">ERP Pharma - Collections • يعمل على الهاتف بدون حاسوب • البيانات محفوظة في المتصفح، ومع Supabase عند ربطه.</p>
-
-</div>
-
+</main>
 <div id="toast" class="toast"></div>
-
 <script>
-// ---------- DB ----------
-const DB_KEY = 'pharmaDB';
-let DB = { contacts: [], invoices: [], receipts: [], confirmed: [] };
-let supabaseClient = null;
+/* ============================================================
+   JavaScript: كل المنطق هنا
+   الترتيب:
+   1 - أدوات مساعدة (تاريخ، تنظيف رقم، رسائل)
+   2 - قاعدة البيانات المحلية (حفظ / تحميل)
+   3 - رسم الواجهات (render)
+   4 - المطابقة (نقاط + مرشحون)
+   5 - الإيصالات (إضافة / تأكيد / حذف)
+   6 - البحث الحي والمسودة
+   7 - التصدير
+   8 - Supabase
+   9 - الإدارة المقفلة
+   لتطوير ميزة جديدة: أضف دالتك في القسم المناسب،
+   ثم نادها من renderAll إذا كانت تغيّر العرض.
+   ============================================================ */
 
-function uid(){ return 'r_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8); }
-function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-function fmtDateTime(iso){ if(!iso) return '-'; try{ const d=new Date(iso); return d.toLocaleString('ar-MA',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}catch(e){return iso;} }
-function fmtDateOnly(s){ if(!s) return '-'; return s; }
-
-function loadDB(){
-  try{
-    const raw = localStorage.getItem(DB_KEY);
-    if(raw){ const p=JSON.parse(raw); DB = { contacts: p.contacts||[], invoices: p.invoices||[], receipts: p.receipts||[], confirmed: p.confirmed||[] }; }
-  }catch(e){ DB={contacts:[],invoices:[],receipts:[],confirmed:[]}; }
-}
-function saveDB(){
-  localStorage.setItem(DB_KEY, JSON.stringify(DB));
-  renderAll();
-  syncToSupabase();
-}
-
-// ---------- PHONE CLEANING - VERY IMPORTANT ----------
-function clean(phone){
-  if(phone==null) return '';
-  let s = String(phone).replace(/\D/g,''); // remove all non-digits
-  if(s.startsWith('00222')) s = s.slice(5);
-  else if(s.startsWith('222') && s.length>8) s = s.slice(3);
-  if(s.length>8) s = s.slice(-8); // keep last 8 only
-  return s;
-}
-function testClean(){
-  // +222 36541234, 0022236541234, 2236541234 all -> 36541234
-  // console.log(clean('+222 36541234'), clean('0022236541234'), clean('2236541234'));
-}
-
-// ---------- SUPABASE ----------
-function initSupabaseFromStorage(){
-  const url = localStorage.getItem('supabase_url')||'';
-  const key = localStorage.getItem('supabase_key')||'';
-  document.getElementById('sbUrl').value = url;
-  document.getElementById('sbKey').value = key;
-  // تشخيص: إذا كان الربط محفوظا لكن المكتبة لم تتحمل، لا تقُل محلي فقط، بل أظهر السبب
-  if(url && key && !window.supabase){
-    document.getElementById('sbStatus').innerHTML = 'الربط محفوظ في هذا المتصفح، لكن مكتبة Supabase لم تتحمل من الإنترنت. حدّث الصفحة مرة واحدة، وتحقق من الإنترنت. لم يُمسح شيء.';
-    document.getElementById('dbBadge').textContent = 'محفوظ لكن غير متصل • أعد تحميل الصفحة';
-    return;
+const DB_KEY='pharmaDB';
+const DRAFT_KEY='pharmaDraft';
+let DB={contacts:[],invoices:[],receipts:[],confirmed:[]};
+  // ---- todayStr ----
+  // تُرجع تاريخ اليوم بصيغة YYYY-MM-DD.
+  //   // المدخلات: لا شيء. المخرجات: نص التاريخ.
+  //   // تُستخدم لتعيين تاريخ الإيصال الافتراضي ولفلترة تصدير اليوم.
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  // ---- uid ----
+  // تولّد معرّفا فريدا قصيرا لكل إيصال جديد.
+  //   // حتى لا يختلط إيصالان لهما نفس المبلغ والتاريخ.
+function uid(){return 'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+  // ---- escapeHtml ----
+  // تحوّل النص إلى نص آمن للعرض داخل HTML.
+  //   // تمنع كسر التصميم أو تنفيذ كود إذا كان اسم الصيدلية فيه رموز خاصة.
+function escapeHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  // ---- toast ----
+  // تُظهر رسالة صغيرة أسفل الشاشة ثم تختفي.
+  //   // المدخلات: نص الرسالة. مثال: تم الحفظ، تم الرفع.
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display='none';},2600);}
+  // ---- clean ----
+  // تنظّف رقم الهاتف: تحذف المسافات و + و - وتبقي الأرقام فقط.
+  //   // المدخلات: رقم كما كتبه المستخدم. المخرجات: رقم منظّف للمطابقة.
+  //   // قاعدة مهمة: المطابقة تعتمد على الرقم المنظّف، لا على الشكل الأصلي.
+function clean(raw){let d=String(raw||'').replace(/[^0-9]/g,'');if(d.startsWith('00222'))d=d.slice(5);else if(d.startsWith('222'))d=d.slice(3);if(d.length>8)d=d.slice(-8);return d;}
+  // ---- testClean ----
+  // دالة اختبار فارغة محفوظة للمستقبل.
+  //   // لا تفعل شيئا الآن. اتركها كما هي أو احذفها إذا أردت.
+function testClean(){}
+// ============ 2 - قاعدة البيانات المحلية ============
+  // ---- saveDB ----
+  // تحفظ كل قاعدة البيانات في localStorage.
+  //   // تُستدعى بعد أي إضافة أو تعديل أو حذف، حتى لا يضيع العمل عند تحديث الصفحة.
+function saveDB(){try{localStorage.setItem(DB_KEY,JSON.stringify(DB));}catch(e){}}
+  // ---- loadDB ----
+  // تقرأ قاعدة البيانات من localStorage عند فتح الموقع.
+  //   // إذا لم توجد بيانات، تبدأ بقوائم فارغة.
+function loadDB(){try{const v=JSON.parse(localStorage.getItem(DB_KEY)||'null');if(v&&typeof v==='object'){DB.contacts=v.contacts||[];DB.invoices=v.invoices||[];DB.receipts=v.receipts||[];DB.confirmed=v.confirmed||[];}}catch(e){}}
+// ============ 3 - رسم الواجهات ============
+  // ---- renderAll ----
+  // تُعيد رسم كل الواجهات دفعة واحدة.
+  //   // تُستدعى بعد أي تغيير في البيانات.
+function renderAll(){renderHome();renderSideCounts();renderReceipts();renderConfirmed();renderContacts();renderInvoicesList();}
+  // ---- renderSideCounts ----
+  // تحدّث العدادات في القائمة الجانبية وفي الأعلى.
+  //   // عدد الصيدليات والفواتير والمؤكدات.
+function renderSideCounts(){const a=document.getElementById('sideContacts');if(a)a.textContent=DB.contacts.length;const b=document.getElementById('sideInvoices');if(b)b.textContent=DB.invoices.length;const c=document.getElementById('cContacts');if(c)c.textContent=DB.contacts.length;const d=document.getElementById('cInvoices');if(d)d.textContent=DB.invoices.length;const e=document.getElementById('cConfirmed');if(e)e.textContent=DB.confirmed.length;const f=document.getElementById('cInvoicesOpen');if(f)f.textContent='مفتوحة: '+DB.invoices.filter(x=>!x.paid).length;}
+  // ---- renderHome ----
+  // تُعيد رسم الصفحة الرئيسية: عدادات وملخص اليوم.
+  //   // تظهر آخر العمليات المؤكدة لليوم.
+function renderHome(){const box=document.getElementById('homeTodayBox');if(!box)return;const t=todayStr();const tc=DB.confirmed.filter(c=>{if(!c.confirmed_at)return false;const d=new Date(c.confirmed_at);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')===t;});const tot=tc.reduce((s,r)=>s+Number(r.amount||0),0);box.innerHTML='اليوم <b>'+t+'</b> — مؤكدة اليوم: <b>'+tc.length+'</b> • المجموع: <b>'+tot.toLocaleString()+' MRU</b> • معلقة: <b>'+DB.receipts.length+'</b> • فواتير مفتوحة: <b>'+DB.invoices.filter(x=>!x.paid).length+'</b>';}
+  // ---- toggleSidebar ----
+  // تفتح القائمة الجانبية أو تغلقها.
+  //   // تُستدعى من زر القائمة في الأعلى.
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show');}
+  // ---- closeSidebar ----
+  // تغلق القائمة الجانبية فقط.
+  //   // تُستدعى عند الضغط على الخلفية المظللة أو اختيار واجهة.
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+  // ---- showView ----
+  // تُظهر واجهة واحدة وتخفي الباقي.
+  //   // المدخلات: اسم الواجهة: home / receipt / contacts / invoices / confirmed / settings.
+  //   // تحفظ آخر واجهة، حتى تعود إليها بعد التحديث.
+function showView(name){ if(name==='settings'){ try{ document.getElementById('adminLockCard').style.display='block'; document.getElementById('adminPanel').style.display='none'; }catch(e){} }document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));const el=document.getElementById('view-'+name);if(el)el.classList.add('active');document.querySelectorAll('.side-link').forEach(b=>b.classList.toggle('active',b.dataset.view===name));closeSidebar();window.scrollTo({top:0});try{localStorage.setItem('pharma_last_view',name);}catch(e){}if(name==='receipt'){setTimeout(()=>{const a=document.getElementById('rAmount');if(a)a.focus();},80);}}
+  // ---- daysBetween ----
+  // تحسب الفرق بالأيام بين تاريخين.
+  //   // تُستخدم في نقاط المطابقة: كلما كان الإيصال قريبا من الفاتورة، زادت النقاط.
+function daysBetween(a,b){try{return Math.round((new Date(b)-new Date(a))/(1000*60*60*24));}catch(e){return 999;}}
+// ============ 4 - المطابقة ============
+  // ---- scoreInvoice ----
+  // تمنح كل فاتورة نقاط مطابقة لإيصال معين.
+  //   // المدخلات: الفاتورة، المبلغ، تاريخ الإيصال، اسم صيدلية الهاتف.
+  //   // القواعد: الرقم أولا +100، المبلغ المطابق +100، نفس اليوم +50، الفاتورة المدفوعة -200.
+  //   // إذا كان تاريخ الفاتورة بعد تاريخ الإيصال، تُستبعد نهائيا (-999).
+function scoreInvoice(inv,amount,receiptDate,phonePharmacy){if(inv.date&&inv.date>receiptDate)return -999;let s=0;if(phonePharmacy&&inv.pharmacy_name===phonePharmacy)s+=100;const diff=Math.abs(Number(inv.amount)-Number(amount));const tol=Math.max(500,Number(inv.amount)*0.02);if(diff===0)s+=100;else if(diff<=tol)s+=80-Math.round((diff/tol)*20);else if(diff<=Number(inv.amount)*0.05)s+=40;else if(diff<=Number(inv.amount)*0.10)s+=10;else s-=20;const dd=inv.date?daysBetween(inv.date,receiptDate):999;if(dd===0)s+=50;else if(dd===1)s+=45;else if(dd===2)s+=40;else if(dd>=3&&dd<=7)s+=20;else if(dd>7)s+=5;if(inv.paid)s-=200;return s;}
+  // ---- getPhonesForPharmacy ----
+  // تُرجع كل أرقام صيدلية معينة.
+  //   // تُستخدم لعرض أرقام الصيدلية المقترحة داخل الإيصال.
+function getPhonesForPharmacy(name){if(!name)return[];return DB.contacts.filter(c=>(c.pharmacy_name||'')===name);}
+  // ---- bestCandidates ----
+  // تُرجع أفضل 5 فواتير مرشحة لإيصال معين.
+  //   // ترتّب الفواتير غير المدفوعة حسب النقاط، وتستبعد النقاط الصفرية والسالبة.
+function bestCandidates(amount,receiptDate,phonePharmacy){const list=DB.invoices.filter(i=>!i.paid&&(!i.date||i.date<=receiptDate));const scored=list.map(i=>({inv:i,score:scoreInvoice(i,amount,receiptDate,phonePharmacy)}));scored.sort((a,b)=>b.score-a.score);return scored.filter(s=>s.score>0).slice(0,5);}
+  // ---- updateCleanPreview ----
+  // تُظهر أسفل حقل الهاتف الرقم بعد التنظيف.
+  //   // تساعدك على التأكد أن الرقم سيُطابق كما تريد.
+function updateCleanPreview(){const el=document.getElementById('rPhone');const p=document.getElementById('cleanPreview');if(!el||!p)return;const v=el.value.trim();p.textContent=v?('الرقم بعد التنظيف: '+clean(v)):"";}
+  // ---- updateNewPreview ----
+  // نفس فكرة updateCleanPreview لكن في نموذج إضافة صيدلية جديدة.
+function updateNewPreview(){const el=document.getElementById('nPhone');const p=document.getElementById('nCleanPreview');if(!el||!p)return;const v=el.value.trim();p.textContent=v?('الرقم بعد التنظيف: '+clean(v)):"";}
+  // ---- addAmountOnly ----
+  // زر: إضافة بالمبلغ فقط، بلا رقم.
+  //   // يمسح حقل الهاتف ثم ينادي addReceipt مع تخطي اختيار الصيدلية.
+function addAmountOnly(){document.getElementById('rPhone').value='';updateCleanPreview();saveDraft();addReceipt(true);}
+// ============ 5 - الإيصالات ============
+  // ---- addReceipt ----
+  // الدالة الأساسية: إضافة إيصال جديد.
+  //   // المدخلات: من الحقول مباشرة: التاريخ، المبلغ، الهاتف.
+  //   // الخطوات: تتحقق من المبلغ، تنظّف الهاتف، تبحث عن الصيدلية، تحسب المرشحين، تحفظ الإيصال في الجدول.
+  //   // إذا كان الهاتف غير معروف، تبقي الإيصال بلا صيدلية وتعتمد على المبلغ فقط.
+function addReceipt(skipChoice){
+  const date=document.getElementById('rDate').value||todayStr();
+  const amount=Number(document.getElementById('rAmount').value);
+  const phoneRaw=(document.getElementById('rPhone').value||'').trim();
+  if(!amount||amount<=0){toast('أدخل المبلغ أولاً');document.getElementById('rAmount').focus();return;}
+  const phoneCleaned=phoneRaw?clean(phoneRaw):'';
+  const contact=phoneCleaned?DB.contacts.find(c=>c.phone_cleaned===phoneCleaned):null;
+  const phonePharmacy=contact?(contact.pharmacy_name||contact.owner_name||''):'';
+  let pharmacy_name='',invoice_id=null,match_type='',status='',explanation='',openInvoices=[],color='',candidates=[];
+  const scored=bestCandidates(amount,date,phonePharmacy);
+  candidates=scored.map(s=>({id:s.inv.id,pharmacy_name:s.inv.pharmacy_name,amount:s.inv.amount,date:s.inv.date,score:s.score,phones:getPhonesForPharmacy(s.inv.pharmacy_name).map(c=>c.phone_cleaned)}));
+  if(contact){
+    pharmacy_name=phonePharmacy;
+    const forPhone=scored.filter(s=>s.inv.pharmacy_name===phonePharmacy);
+    openInvoices=DB.invoices.filter(i=>i.pharmacy_name===phonePharmacy&&!i.paid&&(!i.date||i.date<=date)).slice(0,10);
+    if(forPhone.length){const best=forPhone[0];const diff=Math.abs(Number(best.inv.amount)-amount);if(diff===0){invoice_id=best.inv.id;match_type='Match by Phone + Invoice';status='Suggested Confirmed';color='GREEN';explanation='مطابق: "'+pharmacy_name+'" — فاتورة '+best.inv.id+' بتاريخ '+best.inv.date+'.';}else{invoice_id=best.inv.id;match_type='Match by Phone (Amount Close)';status='Needs Confirmation';color='YELLOW';explanation='صيدلية الرقم: "'+pharmacy_name+'". المبلغ يختلف عن فاتورة '+best.inv.id+' بفرق '+diff.toLocaleString()+'.';}}
+    else{match_type='Match by Phone Only';status='Needs Confirmation';color='YELLOW';explanation='صيدلية الرقم: "'+pharmacy_name+'" — لا توجد فاتورة قريبة حتى تاريخ الإيصال.';}
+  }else if(phoneRaw&&!contact){
+    match_type='Phone Unknown — Amount Search';status='Needs Confirmation';color='YELLOW';explanation='الرقم '+phoneCleaned+' غير مسجل. تم البحث بالمبلغ فقط.';
+    if(scored.length){const best=scored[0];pharmacy_name=best.inv.pharmacy_name;invoice_id=best.inv.id;explanation+=' أفضل مرشح: "'+pharmacy_name+'" — فاتورة '+best.inv.id+'.';openInvoices=DB.invoices.filter(i=>i.pharmacy_name===pharmacy_name&&!i.paid&&(!i.date||i.date<=date)).slice(0,10);}
+  }else{
+    if(scored.length){const best=scored[0];pharmacy_name=best.inv.pharmacy_name;invoice_id=best.inv.id;match_type='Match by Amount Only';status='Needs Confirmation';color='YELLOW';explanation='أفضل مرشح: "'+pharmacy_name+'" — فاتورة '+best.inv.id+' بتاريخ '+best.inv.date+'.';openInvoices=DB.invoices.filter(i=>i.pharmacy_name===pharmacy_name&&!i.paid&&(!i.date||i.date<=date)).slice(0,10);}
+    else{match_type='Amount Only — No Candidate';status='Unknown';color='RED';explanation='لا يوجد مرشح قريب من هذا المبلغ حتى تاريخ الإيصال.';}
   }
-  if(url && key && window.supabase){
-    try{
-      supabaseClient = window.supabase.createClient(url, key);
-      document.getElementById('dbBadge').textContent = 'Supabase + محلي';
-      document.getElementById('dbBadge').style.background = '#2563eb';
-      document.getElementById('syncBadge').style.display='inline-block';
-      document.getElementById('sbStatus').innerHTML = 'متصل بـ Supabase: <b>'+url+'</b> — تتم المزامنة تلقائياً، والمحلي يبقى نسخة احتياطية.';
-      loadFromSupabase();
-      startRealtimeSync();
-      startPeriodicPull();
-    }catch(e){ supabaseClient=null; }
+  const rec={id:uid(),date:date,amount:amount,phone_raw:phoneRaw,phone_cleaned:phoneCleaned,pharmacy_name:pharmacy_name,invoice_id:invoice_id,match_type:match_type,status:status,confirmed_at:null,created_at:new Date().toISOString(),explanation:explanation,openInvoices:openInvoices,color:color,candidates:candidates};
+  DB.receipts.unshift(rec);selectedReceiptId=rec.id;DB.receipts=DB.receipts.slice(0,200);saveDB();renderAll();syncToSupabase();
+  document.getElementById('rAmount').value='';document.getElementById('rPhone').value='';document.getElementById('cleanPreview').textContent='';document.getElementById('liveResults').innerHTML='تمت الإضافة.';saveDraft();
+  setTimeout(()=>{document.getElementById('rAmount').focus();},60);
+  toast(pharmacy_name?('تمت إضافة '+amount.toLocaleString()+' — '+pharmacy_name):('تمت إضافة '+amount.toLocaleString()));
+}
+  // ---- chooseCandidate ----
+  // اختيار يدوي لفاتورة من قائمة المرشحين داخل إيصال.
+  //   // تربط الإيصال بالفاتورة المختارة وتثبّت اسم الصيدلية.
+function chooseCandidate(receiptId,invoiceId){const rec=DB.receipts.find(r=>r.id===receiptId);if(!rec)return;const inv=DB.invoices.find(i=>String(i.id)===String(invoiceId));if(!inv)return;rec.pharmacy_name=inv.pharmacy_name;rec.invoice_id=inv.id;rec.match_type='Chosen Candidate';rec.status='Needs Confirmation';rec.explanation='اختيار يدوي: "'+inv.pharmacy_name+'" — فاتورة '+inv.id+'.';rec.openInvoices=DB.invoices.filter(i=>i.pharmacy_name===inv.pharmacy_name&&!i.paid&&(!i.date||i.date<=rec.date)).slice(0,10);saveDB();renderAll();syncToSupabase();toast('تم اختيار '+inv.pharmacy_name);}
+  // ---- choosePhoneForReceipt ----
+  // اختيار رقم من أرقام الصيدلية داخل إيصال.
+  //   // تُحدّث اسم الصيدلية حسب الرقم المختار.
+function choosePhoneForReceipt(receiptId,phone){const rec=DB.receipts.find(r=>r.id===receiptId);if(!rec)return;const c=DB.contacts.find(x=>x.phone_cleaned===phone);if(!c)return;rec.phone_cleaned=phone;rec.phone_raw=phone;rec.pharmacy_name=c.pharmacy_name||rec.pharmacy_name;rec.explanation='الرقم '+phone+' — "'+rec.pharmacy_name+'".';saveDB();renderAll();syncToSupabase();toast('تم اختيار الرقم '+phone);}
+  // ---- isCloseAmount ----
+  // تتحقق هل المبلغان قريبان بما يكفي للقفل.
+  //   // الهامش: الأكبر بين 500 MRU أو 2% من مبلغ الفاتورة.
+  //   // المخرجات: الفرق والهامش ونتيجة قريب أم لا.
+function isCloseAmount(a,b){const diff=Math.abs(Number(a)-Number(b));const tol=Math.max(500,Number(b)*0.02);return{diff:diff,tolerance:tol,close:diff<=tol};}
+  // ---- confirmReceipt ----
+  // زر OK: تأكيد إيصال واحد.
+  //   // تبحث عن فاتورته، تتحقق من الهامش، إذا كان مقبولا تقفل الفاتورة وتنقل الإيصال إلى المؤكدات.
+function confirmReceipt(id){const idx=DB.receipts.findIndex(r=>r.id===id);if(idx===-1)return;const rec=DB.receipts[idx];let inv=null;if(rec.invoice_id)inv=DB.invoices.find(i=>String(i.id)===String(rec.invoice_id));if(!inv&&rec.pharmacy_name){const cands=DB.invoices.filter(i=>i.pharmacy_name===rec.pharmacy_name&&!i.paid&&(!i.date||i.date<=rec.date));if(cands.length){cands.sort((a,b)=>Math.abs(Number(a.amount)-Number(rec.amount))-Math.abs(Number(b.amount)-Number(rec.amount)));inv=cands[0];}}if(!inv&&rec.candidates&&rec.candidates.length){const top=rec.candidates[0];inv=DB.invoices.find(i=>String(i.id)===String(top.id));if(inv)rec.pharmacy_name=inv.pharmacy_name;}if(inv){const chk=isCloseAmount(rec.amount,inv.amount);if(chk.close){inv.paid=true;rec.invoice_id=inv.id;rec.close_note=chk.diff===0?'قفلت الفاتورة: مطابق تماما':'قفلت الفاتورة: فرق '+chk.diff.toLocaleString()+' MRU';rec.confirmed_at=new Date().toISOString();rec.status='confirmed';DB.receipts.splice(idx,1);DB.confirmed.unshift(rec);saveDB();renderAll();syncToSupabase();toast('تم OK — قفلت '+inv.id);selectNextAfterDelete();return;}else{const doClose=confirm('الفرق '+chk.diff.toLocaleString()+' MRU عن فاتورة '+inv.id+'.\nOK لقفلها، أو Cancel للتأكيد دون قفل.');if(doClose){inv.paid=true;rec.invoice_id=inv.id;rec.close_note='قفلت رغم الفرق: '+chk.diff.toLocaleString()+' MRU';}else{rec.close_note='أكد دون قفل — الفرق '+chk.diff.toLocaleString()+' MRU';}rec.confirmed_at=new Date().toISOString();rec.status='confirmed';DB.receipts.splice(idx,1);DB.confirmed.unshift(rec);saveDB();renderAll();syncToSupabase();toast(doClose?'تم OK — قفلت رغم الفرق':'تم OK — دون قفل');selectNextAfterDelete();return;}}rec.confirmed_at=new Date().toISOString();rec.status='confirmed';rec.close_note='أكد دون فاتورة';DB.receipts.splice(idx,1);DB.confirmed.unshift(rec);saveDB();renderAll();syncToSupabase();toast('تم التأكيد');selectNextAfterDelete();}
+  // ---- deleteReceipt ----
+  // زر NO: حذف إيصال من جدول الإيصالات المعلقة.
+  //   // لا يؤثر على الفواتير، ولا ينقل شيئا إلى المؤكدات.
+function deleteReceipt(id){const rec=DB.receipts.find(r=>r.id===id);if(!rec)return;if(!confirm('حذف هذا الإيصال فقط؟\n'+Number(rec.amount).toLocaleString()+' — '+(rec.pharmacy_name||'')))return;DB.receipts=DB.receipts.filter(r=>r.id!==id);saveDB();renderAll();syncToSupabase();toast('تم حذف الإيصال');selectNextAfterDelete();}
+  // ---- approveAllExact ----
+  // تأكيد جماعي: كل إيصالات اليوم المطابقة تماما فقط.
+  //   // المبلغ يجب أن يساوي مبلغ الفاتورة بالضبط.
+function approveAllExact(){const d=(document.getElementById('rDate')||{}).value||todayStr();let n=0;[...DB.receipts.filter(r=>r.date===d&&r.invoice_id)].forEach(r=>{const inv=DB.invoices.find(i=>String(i.id)===String(r.invoice_id));if(inv&&Number(inv.amount)===Number(r.amount)){const idx=DB.receipts.findIndex(x=>x.id===r.id);if(idx!==-1){inv.paid=true;const rec=DB.receipts[idx];rec.confirmed_at=new Date().toISOString();rec.status='confirmed';rec.close_note='قفلت: مطابق تماما';DB.receipts.splice(idx,1);DB.confirmed.unshift(rec);n++;}}});saveDB();renderAll();syncToSupabase();toast(n?('تم تأكيد '+n+' إيصال'):'لا توجد إيصالات مطابقة');}
+  // ---- approveAllClose ----
+  // تأكيد جماعي: كل إيصالات اليوم ضمن الهامش.
+  //   // تشمل المطابقة التامة والقريبة ضمن 500 أو 2%.
+function approveAllClose(){const d=(document.getElementById('rDate')||{}).value||todayStr();let n=0;[...DB.receipts.filter(r=>r.date===d)].forEach(r=>{let inv=null;if(r.invoice_id)inv=DB.invoices.find(i=>String(i.id)===String(r.invoice_id));if(!inv&&r.pharmacy_name){const cands=DB.invoices.filter(i=>i.pharmacy_name===r.pharmacy_name&&!i.paid&&(!i.date||i.date<=r.date));if(cands.length){cands.sort((a,b)=>Math.abs(Number(a.amount)-Number(r.amount))-Math.abs(Number(b.amount)-Number(r.amount)));inv=cands[0];}}if(!inv)return;const chk=isCloseAmount(r.amount,inv.amount);if(!chk.close)return;const idx=DB.receipts.findIndex(x=>x.id===r.id);if(idx===-1)return;inv.paid=true;const rec=DB.receipts[idx];rec.invoice_id=inv.id;rec.confirmed_at=new Date().toISOString();rec.status='confirmed';rec.close_note='قفلت: فرق '+chk.diff.toLocaleString()+' ضمن الهامش';DB.receipts.splice(idx,1);DB.confirmed.unshift(rec);n++;});saveDB();renderAll();syncToSupabase();toast(n?('تم تأكيد '+n+' إيصال'):'لا توجد إيصالات قريبة');}
+let tableMode=localStorage.getItem('pharma_table_mode')||'compact';
+let selectedReceiptId=null;let expandedReceiptId=null;
+  // ---- setTableMode ----
+  // تغيّر عرض جدول الإيصالات: مضغوط أو مفصّل.
+  //   // تحفظ الاختيار في localStorage.
+function setTableMode(m){tableMode=m;try{localStorage.setItem('pharma_table_mode',m);}catch(e){}const a=document.getElementById('btnCompact');const b=document.getElementById('btnDetailed');if(a)a.classList.toggle('active',m==='compact');if(b)b.classList.toggle('active',m==='detailed');renderReceipts();}
+  // ---- selectReceipt ----
+  // تظلّل سطر إيصال معين في الجدول.
+  //   // تُستخدم مع الأسهم للتنقل باللوحة.
+function selectReceipt(id,scroll){selectedReceiptId=id;document.querySelectorAll('table.compact tbody tr[data-id]').forEach(tr=>{tr.classList.toggle('selected',tr.getAttribute('data-id')===id);});if(scroll){const el=document.querySelector('tr[data-id="'+id+'"]');if(el)el.scrollIntoView({block:'nearest'});}}
+  // ---- selectNextAfterDelete ----
+  // بعد حذف إيصال، تختار الإيصال التالي تلقائيا.
+  //   // حتى لا ينقطع العمل باللوحة.
+function selectNextAfterDelete(){const d=(document.getElementById('rDate')||{}).value||'';const list=DB.receipts.filter(r=>!d||r.date===d).sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));if(list.length){selectedReceiptId=list[0].id;setTimeout(()=>selectReceipt(selectedReceiptId,true),80);}else{selectedReceiptId=null;}}
+  // ---- toggleDetail ----
+  // تفتح أو تغلق التفاصيل داخل سطر الإيصال.
+  //   // تظهر المرشحين وأرقام الصيدلية داخل السطر نفسه.
+function toggleDetail(id,ev){if(ev)ev.stopPropagation();expandedReceiptId=(expandedReceiptId===id?null:id);renderReceipts();if(expandedReceiptId)selectReceipt(expandedReceiptId,false);}
+  // ---- renderReceipts ----
+  // تُعيد رسم جدول الإيصالات المعلقة لليوم المختار.
+  //   // مع فلترة البحث وحساب الإجمالي.
+function renderReceipts(){
+  const selDate=(document.getElementById('rDate')||{}).value||'';const q=(document.getElementById('searchReceipts').value||'').trim().toLowerCase();
+  let list=[...DB.receipts].sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));if(selDate)list=list.filter(r=>(r.date||'')===selDate);
+  if(q)list=list.filter(r=>(r.pharmacy_name||'').toLowerCase().includes(q)||(r.phone_raw||'').includes(q)||(r.phone_cleaned||'').includes(q)||String(r.amount).includes(q)||(r.invoice_id||'').toLowerCase().includes(q));
+  const total=list.reduce((s,r)=>s+Number(r.amount||0),0);document.getElementById('total10').textContent=total.toLocaleString('en-US')+' MRU';
+  const titleEl=document.getElementById('receiptsTitle');if(titleEl)titleEl.textContent='إيصالات '+(selDate||'هذا اليوم')+' — '+list.length;
+  const el=document.getElementById('receiptsList');if(!el)return;
+  if(!list.length){el.innerHTML='<div class="empty">لا توجد إيصالات لهذا التاريخ.</div>';return;}
+  if(tableMode==='detailed'){
+    el.innerHTML=list.map(r=>{const cc=r.status==='Suggested Confirmed'?'green':(r.status==='Unknown'?'red':'yellow');const pt=r.status==='Suggested Confirmed'?'مطابق':r.status==='Needs Confirmation'?'يحتاج تأكيد':r.status==='Unknown'?'مجهول':r.status;const cands=(r.candidates||[]).map(c=>'<button class="cand-chip" onclick="event.stopPropagation();chooseCandidate(\''+r.id+'\',\''+escapeHtml(c.id)+'\')">'+escapeHtml(c.pharmacy_name)+' — '+escapeHtml(c.id)+' — '+Number(c.amount).toLocaleString()+'</button>').join(' ');const phones=getPhonesForPharmacy(r.pharmacy_name).map(c=>'<button class="phone-chip" onclick="event.stopPropagation();choosePhoneForReceipt(\''+r.id+'\',\''+escapeHtml(c.phone_cleaned)+'\')" dir="ltr">'+escapeHtml(c.phone_cleaned)+'</button>').join(' ');return '<div style="border:1px solid #eee;border-radius:6px;padding:10px;margin-bottom:8px"><div style="display:flex;justify-content:space-between"><b>'+Number(r.amount).toLocaleString()+' MRU</b><span class="pill '+cc+'">'+pt+'</span></div><div>'+escapeHtml(r.pharmacy_name||'—')+' • '+(r.invoice_id?escapeHtml(r.invoice_id):'—')+' • <span dir="ltr">'+escapeHtml(r.phone_cleaned||'—')+'</span></div><div class="explain">'+escapeHtml(r.explanation||'')+'</div>'+(cands?'<div>'+cands+'</div>':'')+(phones?'<div style="margin-top:6px">'+phones+'</div>':'')+'<div class="flex" style="margin-top:10px"><button class="btn btn-green btn-small" onclick="event.stopPropagation();confirmReceipt(\''+r.id+'\')">OK</button><button class="btn btn-red btn-small" onclick="event.stopPropagation();deleteReceipt(\''+r.id+'\')">NO</button></div></div>';}).join('');return;
   }
+  let h='<div class="compact-wrap"><table class="compact"><thead><tr><th>#</th><th>المبلغ</th><th>الصيدلية</th><th>الهاتف</th><th>الفاتورة</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>';
+  list.forEach((r,idx)=>{const cc=r.status==='Suggested Confirmed'?'green':(r.status==='Unknown'?'red':'yellow');const pt=r.status==='Suggested Confirmed'?'مطابق':r.status==='Needs Confirmation'?'يحتاج تأكيد':r.status==='Unknown'?'مجهول':r.status;const sel=(selectedReceiptId===r.id)?' selected':'';const pharm=r.pharmacy_name?escapeHtml(r.pharmacy_name):'<span style="color:#b42318">—</span>';const cnt=(r.candidates||[]).length;h+='<tr data-id="'+r.id+'" tabindex="0" class="'+sel+'" onclick="selectReceipt(\''+r.id+'\',false)" ondblclick="toggleDetail(\''+r.id+'\',event)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();confirmReceipt(\''+r.id+'\');}"><td>'+(idx+1)+'</td><td class="amt">'+Number(r.amount).toLocaleString()+'</td><td class="pharm">'+pharm+'<small>'+escapeHtml(r.match_type||'')+(cnt?' • مرشحون: '+cnt:'')+'</small></td><td dir="ltr" style="white-space:nowrap">'+escapeHtml(r.phone_cleaned||'—')+'</td><td style="white-space:nowrap">'+(r.invoice_id?escapeHtml(r.invoice_id):'<span class="muted">—</span>')+'</td><td><span class="pill '+cc+'">'+pt+'</span></td><td class="actions"><button class="btn btn-green btn-mini" onclick="event.stopPropagation();confirmReceipt(\''+r.id+'\')">OK</button> <button class="btn btn-red btn-mini" onclick="event.stopPropagation();deleteReceipt(\''+r.id+'\')">NO</button> <button class="btn btn-outline btn-mini" onclick="event.stopPropagation();toggleDetail(\''+r.id+'\',event)">مرشحون</button></td></tr>';if(expandedReceiptId===r.id){const cands=(r.candidates||[]).map(c=>'<button class="cand-chip" onclick="chooseCandidate(\''+r.id+'\',\''+escapeHtml(c.id)+'\')"> '+escapeHtml(c.pharmacy_name)+' — '+escapeHtml(c.id)+' — '+Number(c.amount).toLocaleString()+' — '+escapeHtml(c.date||'')+'</button>').join(' ');const phones=getPhonesForPharmacy(r.pharmacy_name).map(c=>'<button class="phone-chip" onclick="choosePhoneForReceipt(\''+r.id+'\',\''+escapeHtml(c.phone_cleaned)+'\')" dir="ltr">'+escapeHtml(c.phone_cleaned)+'</button>').join(' ');h+='<tr class="detail-row"><td colspan="7"><b>التفاصيل:</b> '+escapeHtml(r.explanation||'')+'<br>'+(cands?'<b>المرشحون:</b><br>'+cands+'<br>':'')+(phones?'<b>الأرقام المسجلة:</b><br>'+phones:'')+'</td></tr>';}});
+  h+='</tbody></table></div>';el.innerHTML=h;if(selectedReceiptId)selectReceipt(selectedReceiptId,false);
 }
-function saveSupabase(){
-  const url = document.getElementById('sbUrl').value.trim();
-  const key = document.getElementById('sbKey').value.trim();
-  if(!url || !key){ toast('أدخل Supabase URL و Anon Key أولاً'); return; }
-  localStorage.setItem('supabase_url', url);
-  localStorage.setItem('supabase_key', key);
-  initSupabaseFromStorage();
-  toast('تم حفظ إعدادات Supabase والاتصال');
+  // ---- renderConfirmed ----
+  // تُعيد رسم قائمة آخر 10 عمليات مؤكدة.
+function renderConfirmed(){const el=document.getElementById('confirmedList');if(!el)return;const list=[...DB.confirmed].sort((a,b)=>(b.confirmed_at||'').localeCompare(a.confirmed_at||'')).slice(0,10);if(!list.length){el.innerHTML='<div class="empty">لا توجد عمليات مؤكدة بعد.</div>';return;}el.innerHTML=list.map(r=>'<div class="confirmed-item"><span><b>'+escapeHtml(r.pharmacy_name||'—')+'</b> — '+(r.invoice_id?escapeHtml(r.invoice_id):'—')+'<br><span class="muted">'+escapeHtml(r.date||'')+' • '+escapeHtml(r.close_note||'')+'</span></span><b>'+Number(r.amount||0).toLocaleString()+' MRU</b></div>').join('');}
+  // ---- renderContacts ----
+  // تُعيد رسم قائمة الصيدليات مع البحث.
+function renderContacts(){const el=document.getElementById('contactsList');if(!el)return;if(!DB.contacts.length){el.innerHTML='<div class="empty">لا توجد صيدليات بعد.</div>';return;}el.innerHTML=DB.contacts.slice(0,50).map(c=>'<div class="confirmed-item"><span><b>'+escapeHtml(c.pharmacy_name||'')+'</b><br><span class="muted" dir="ltr">'+escapeHtml(c.phone_cleaned||'')+(c.owner_name?' • '+escapeHtml(c.owner_name):'')+'</span></span><button class="btn btn-outline btn-mini" onclick="deleteContact(\''+escapeHtml(c.phone_cleaned)+'\')">حذف</button></div>').join('');}
+  // ---- deleteContact ----
+  // تحذف صيدلية من جهات الاتصال حسب رقمها.
+  //   // لا تحذف فواتيرها، انتبه قبل الحذف.
+function deleteContact(phone){if(!confirm('حذف هذا الحساب؟'))return;DB.contacts=DB.contacts.filter(c=>c.phone_cleaned!==phone);saveDB();renderAll();syncToSupabase();toast('تم الحذف');}
+  // ---- renderInvoicesList ----
+  // تُعيد رسم قائمة الفواتير مع البحث.
+function renderInvoicesList(){const el=document.getElementById('invoicesList');if(!el)return;const q=((document.getElementById('searchInvoices')||{}).value||'').trim().toLowerCase();let list=[...DB.invoices].sort((a,b)=>(b.date||'').localeCompare(a.date||''));if(q)list=list.filter(x=>(x.pharmacy_name||'').toLowerCase().includes(q)||String(x.id||'').toLowerCase().includes(q));if(!list.length){el.innerHTML='<div class="empty">لا توجد فواتير.</div>';return;}el.innerHTML=list.slice(0,20).map(x=>'<div class="confirmed-item"><span><b>'+escapeHtml(x.id)+'</b> — '+escapeHtml(x.pharmacy_name||'')+'<br><span class="muted">'+escapeHtml(x.date||'')+' • '+(x.paid?'مقفلة':'مفتوحة')+'</span></span><b>'+Number(x.amount||0).toLocaleString()+' MRU</b></div>').join('');}
+  // ---- saveNewAccount ----
+  // تحفظ صيدلية جديدة تُدخل يدويا: اسم + هاتف.
+  //   // ترفض الرقم المكرر، وتحذّر إذا نسيت الاسم أو الرقم.
+function saveNewAccount(){const raw=(document.getElementById('nPhone').value||'').trim();const pharm=(document.getElementById('nPharmacy').value||'').trim();const owner=(document.getElementById('nOwner').value||'').trim();if(!pharm){toast('أدخل اسم الصيدلية');return;}if(!raw){toast('أدخل رقم الهاتف');return;}const pc=clean(raw);if(DB.contacts.some(c=>c.phone_cleaned===pc)){toast('هذا الرقم موجود بالفعل');return;}DB.contacts.unshift({pharmacy_name:pharm,phone_cleaned:pc,phone_raw:raw,owner_name:owner});saveDB();renderAll();syncToSupabase();document.getElementById('nPhone').value='';document.getElementById('nPharmacy').value='';document.getElementById('nOwner').value='';document.getElementById('nCleanPreview').textContent='';saveDraft();toast('تم حفظ '+pharm);}
+  // ---- downloadContactsTemplate ----
+  // تنزّل ملف CSV نموذج للصيدليات.
+  //   // الأعمدة: pharmacy,phone.
+function downloadContactsTemplate(){const csv='\uFEFFpharmacy,phone\nصيدلية النور,36541234\n';const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='contacts_template.csv';a.click();}
+  // ---- downloadInvoicesTemplate ----
+  // تنزّل ملف Excel نموذج للفواتير.
+  //   // الأعمدة: id, pharmacy_name, amount, date.
+function downloadInvoicesTemplate(){if(window.XLSX){const ws=XLSX.utils.aoa_to_sheet([['id','pharmacy_name','amount','date'],['F-001','صيدلية النور',12500,'2026-09-01']]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Invoices');XLSX.writeFile(wb,'invoices_template.xlsx');}else{toast('تعذر إنشاء النموذج');}}
+// ============ 6 - البحث الحي والمسودة ============
+  // ---- liveSearch ----
+  // البحث الحي أثناء الكتابة في حقلي الهاتف والمبلغ.
+  //   // تظهر اقتراحات: أرقام مسجلة، فواتير قريبة، اسم الصيدلية المتوقع.
+  //   // لا تحفظ شيئا، فقط تعرض.
+function liveSearch(){
+  const el=document.getElementById('liveResults');if(!el)return;
+  const rawPhone=(document.getElementById('rPhone').value||'').trim();const rawAmt=(document.getElementById('rAmount').value||'').trim();const receiptDate=document.getElementById('rDate').value||todayStr();
+  const cleaned=rawPhone?clean(rawPhone):'';const amt=rawAmt?Number(rawAmt):null;
+  if(!cleaned&&!amt){el.innerHTML='—';return;}
+  let out='';
+  if(amt){const phonePharm=cleaned?(DB.contacts.find(c=>c.phone_cleaned===cleaned)||{}).pharmacy_name:'';const scored=bestCandidates(amt,receiptDate,phonePharm);if(scored.length){out+='<div class="live-title">المرشحون ('+scored.length+')</div>';scored.forEach(s=>{const inv=s.inv;const phones=getPhonesForPharmacy(inv.pharmacy_name);const dd=inv.date?daysBetween(inv.date,receiptDate):999;const dl=dd===0?'نفس اليوم':dd===1?'بعد الفاتورة بيوم':dd===2?'بعد الفاتورة بيومين':'بعد الفاتورة بـ '+dd+' يوم';out+='<div class="live-row"><span><b>'+escapeHtml(inv.pharmacy_name)+'</b> — '+escapeHtml(inv.id)+'<br><small>'+Number(inv.amount).toLocaleString()+' MRU • '+escapeHtml(inv.date||'')+' • '+dl+'</small></span><button type="button" class="live-suggest" onclick="pickLiveAmount('+Number(inv.amount)+')">استخدام</button></div>';if(phones.length){out+='<div style="padding:4px 0 8px;font-size:13px">الأرقام المسجلة: '+phones.map(c=>'<button type="button" class="phone-chip" dir="ltr" onclick="pickLivePhone(\''+escapeHtml(c.phone_cleaned)+'\')">'+escapeHtml(c.phone_cleaned)+'</button>').join(' ')+'</div>';}});}else{out+='<div class="muted">لا يوجد مرشح قريب.</div>';}}
+  if(cleaned){let matches=[];if(cleaned.length>=3)matches=DB.contacts.filter(c=>(c.phone_cleaned||'').includes(cleaned)).slice(0,5);if(matches.length){out+='<div class="live-title" style="margin-top:8px">حسب الرقم ('+matches.length+')</div>';matches.forEach(c=>{const open=DB.invoices.filter(x=>!x.paid&&(x.pharmacy_name||'')===(c.pharmacy_name||'')&&(!x.date||x.date<=receiptDate));out+='<div class="live-row"><span><b>'+escapeHtml(c.pharmacy_name||'')+'</b><br><small dir="ltr">'+escapeHtml(c.phone_cleaned||'')+' • فواتير مفتوحة: '+open.length+'</small></span><button type="button" class="live-suggest" onclick="pickLivePhone(\''+escapeHtml(c.phone_cleaned)+'\')">اختيار</button></div>';});}}
+  el.innerHTML=out;
 }
-function disconnectSupabase(){
-  // حماية من المسح بالخطأ: هذا هو الزر الوحيد في كل الكود الذي يمسح الربط. لا يُستدعى أبدا عند تغيير الكود.
-  // لذلك أضفنا تأكيدا هنا، حتى لا يُمسح الربط بضغطة خاطئة بجانب زر تحديث من السيستم.
-  if(!confirm('هل تريد فعلا قطع الاتصال مع Supabase؟\nسيتم مسح رابط ومفتاح Supabase من هذا المتصفح فقط، وسيعود الموقع للوضع المحلي.\nالبيانات المحلية لن تُمسح.')) return;
-  localStorage.removeItem('supabase_url'); localStorage.removeItem('supabase_key');
-  supabaseClient=null;
-  document.getElementById('sbUrl').value=''; document.getElementById('sbKey').value='';
-  document.getElementById('dbBadge').textContent='وضع محلي • localStorage';
-  document.getElementById('dbBadge').style.background='#f59e0b';
-  document.getElementById('syncBadge').style.display='none';
-  document.getElementById('sbStatus').textContent='تم التحويل للوضع المحلي فقط. البيانات محفوظة في localStorage بمفتاح pharmaDB.';
-  toast('تم التحويل للوضع المحلي');
-}
-// ---- loadFromSupabase: السحب الصحيح ----
-// المقصود: جلب ما أضافه الجهاز الآخر من Supabase ودمجه مع المحلي، بلا مسح.
-// القواعد التي تحافظ على الميزتين:
-//  1) العمل المحلي أولا: إذا كان Supabase فارغا والمحلي فيه بيانات، لا نمسح المحلي، بل ندفع المحلي إلى Supabase.
-//  2) الإضافة لا الاستبدال: نضيف الناقص فقط، لا نستبدل القوائم كلها.
-//  3) القفل لاصق: إذا كانت الفاتورة مقفولة في أي جهاز (paid=true)، تبقى مقفولة في الجميع، ولا يعيدها جهاز قديم إلى مفتوحة.
-//  4) الإيصالات: ندمج فقط الإيصالات الجديدة (بعد آخر سحب) حتى لا يعود إيصال حذفته بـ NO.
-// تُستدعى: عند فتح الموقع، كل 30 ثانية، وعند أي تغيير يأتي من Realtime، ومن زر تحديث من السيستم.
-let _isPulling = false;
-let _lastPullAt = localStorage.getItem('pharma_last_pull') || '';
-async function loadFromSupabase(){
-  if(!supabaseClient) return;
-  if(_isPulling) return;
-  _isPulling = true;
-  try{
-    const [p,i,r] = await Promise.all([
-      supabaseClient.from('pharmacies').select('*').order('created_at',{ascending:false}).limit(2000),
-      supabaseClient.from('invoices').select('*').order('date',{ascending:false}).limit(5000),
-      supabaseClient.from('receipts').select('*').order('created_at',{ascending:false}).limit(2000)
-    ]);
-    let changed = false;
-    // --- الصيدليات: دمج حسب الرقم المنظّف ---
-    if(p.data && p.data.length>0){
-      const byPhone = {};
-      DB.contacts.forEach(c=>{ if(c.phone_cleaned) byPhone[c.phone_cleaned]=c; });
-      p.data.forEach(x=>{
-        const pc = x.phone_cleaned;
-        if(!pc) return;
-        if(!byPhone[pc]){
-          DB.contacts.push({id:x.id, pharmacy_name:x.pharmacy_name, owner_name:x.owner_name||'', phone_cleaned:pc, phone_raw:x.phone_raw||pc, created_at:x.created_at});
-          byPhone[pc]=DB.contacts[DB.contacts.length-1];
-          changed=true;
-        } else if(!byPhone[pc].pharmacy_name && x.pharmacy_name){
-          byPhone[pc].pharmacy_name = x.pharmacy_name; changed=true;
-        }
-      });
-    }
-    // --- الفواتير: دمج حسب id + قفل لاصق ---
-    if(i.data && i.data.length>0){
-      const byId = {};
-      DB.invoices.forEach(inv=>{ byId[String(inv.id)]=inv; });
-      i.data.forEach(x=>{
-        const id = String(x.id);
-        const remotePaid = !!x.paid;
-        if(!byId[id]){
-          DB.invoices.push({id:id, pharmacy_name:x.pharmacy_name, amount:Number(x.amount), date:x.date, paid:remotePaid});
-          byId[id]=DB.invoices[DB.invoices.length-1];
-          changed=true;
-        } else {
-          const local = byId[id];
-          // القاعدة الذهبية: مقفولة في أي مكان = مقفولة في كل مكان، ولا تعود مفتوحة أبدا
-          if(remotePaid && !local.paid){ local.paid=true; changed=true; }
-          // إذا كانت الفاتورة ما زالت مفتوحة في الطرفين، نحدّث الاسم/المبلغ/التاريخ من السيستم إذا كان المحلي فارغا
-          if(!local.pharmacy_name && x.pharmacy_name){ local.pharmacy_name=x.pharmacy_name; changed=true; }
-        }
-      });
-    }
-    // --- الإيصالات والمؤكدات: دمج الجديد فقط ---
-    if(r.data && r.data.length>0){
-      const seen = {};
-      [...DB.receipts, ...DB.confirmed].forEach(x=>{ seen[x.id]=true; });
-      r.data.forEach(x=>{
-        if(seen[x.id]) return;
-        // لا نعيد إيصالا قديما حذفته: نقبل فقط ما أُنشئ بعد آخر سحب، أو ما ليس له تاريخ إنشاء
-        if(_lastPullAt && x.created_at && x.created_at <= _lastPullAt) return;
-        const rec = {id:x.id, date:x.date, amount:Number(x.amount), phone_raw:x.phone_raw, phone_cleaned:x.phone_cleaned, pharmacy_name:x.pharmacy_name, invoice_id:x.invoice_id, match_type:x.match_type, status:x.status, confirmed_at:x.confirmed_at, created_at:x.created_at};
-        if(x.confirmed_at){ DB.confirmed.unshift(rec); } else { DB.receipts.unshift(rec); }
-        changed=true;
-      });
-    }
-    // إذا كان المحلي فيه بيانات و Supabase فارغ تماما، لا نمسح: ندفع المحلي (الجهاز الأول يزرع السيستم)
-    const supabaseEmpty = (!p.data||!p.data.length) && (!i.data||!i.data.length) && (!r.data||!r.data.length);
-    if(supabaseEmpty && (DB.contacts.length || DB.invoices.length)){
-      // لا نغيّر شيئا محليا، فقط ندفع بعد قليل
-      setTimeout(()=>{ syncToSupabase(); }, 500);
-    }
-    if(changed){
-      localStorage.setItem(DB_KEY, JSON.stringify(DB));
-      renderAll();
-    }
-    _lastPullAt = new Date().toISOString();
-    localStorage.setItem('pharma_last_pull', _lastPullAt);
-  }catch(e){ console.log('Supabase load failed - keep local', e); }
-  _isPulling = false;
-}
-// ---- syncToSupabase: الدفع الآمن ----
-// المقصود: إرسال ما عندي إلى Supabase، بلا إعادة فتح فاتورة مقفولة.
-// قبل الدفع: نقرأ حالة القفل من السيستم. إذا كانت الفاتورة مقفولة هناك، نحافظ عليها مقفولة عندي أولا، ثم ندفع.
-// هكذا آخر جهاز يرسل لا يغلب: المقفول يبقى مقفولا دائما.
-// تُستدعى بعد أي حفظ محلي (إضافة، تأكيد، رفع ملف).
-async function syncToSupabase(){
-  if(!supabaseClient) return;
-  try{
-    // خطوة الأمان: اقرأ القفل من السيستم قبل أن تدفع، حتى لا ترسل paid=false فوق paid=true
+  // ---- pickLivePhone ----
+  // عند الضغط على اقتراح رقم في البحث الحي، تملأ حقل الهاتف به.
+function pickLivePhone(p){document.getElementById('rPhone').value=p;updateCleanPreview();saveDraft();liveSearch();document.getElementById('rAmount').focus();}
+  // ---- pickLiveAmount ----
+  // عند الضغط على اقتراح مبلغ في البحث الحي، تملأ حقل المبلغ به.
+function pickLiveAmount(a){document.getElementById('rAmount').value=a;saveDraft();liveSearch();}
+  // ---- moveSelection ----
+  // التنقل بين أسطر الجدول بالأسهم لأعلى / لأسفل.
+  //   // المدخلات: 1 للأسفل، -1 للأعلى.
+function moveSelection(dir){const rows=[...document.querySelectorAll('table.compact tbody tr[data-id]')];if(!rows.length)return;let idx=rows.findIndex(r=>r.getAttribute('data-id')===selectedReceiptId);if(idx===-1)idx=dir>0?-1:0;idx=idx+dir;if(idx<0)idx=0;if(idx>=rows.length)idx=rows.length-1;const id=rows[idx].getAttribute('data-id');selectReceipt(id,true);rows[idx].focus();}
+document.addEventListener('keydown',function(e){
+  const tag=(document.activeElement||{}).tagName||'';const isInput=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT';const inReceipt=document.getElementById('view-receipt')&&document.getElementById('view-receipt').classList.contains('active');
+  if(e.key==='Tab'&&document.activeElement&&document.activeElement.id==='rPhone'){const sug=document.querySelector('#liveResults .live-suggest');if(sug){e.preventDefault();sug.focus();return;}}
+  if(e.key==='Tab'&&document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('live-suggest')){const all=[...document.querySelectorAll('#liveResults .live-suggest')];const i=all.indexOf(document.activeElement);e.preventDefault();if(!e.shiftKey){if(i<all.length-1)all[i+1].focus();else{const a=document.getElementById('rAmount');if(a)a.focus();}}else{if(i>0)all[i-1].focus();else{const p=document.getElementById('rPhone');if(p)p.focus();}}return;}
+  if(e.key==='Enter'&&document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('live-suggest')){e.preventDefault();document.activeElement.click();return;}
+  if(!inReceipt)return;
+  if(isInput){if(e.key==='ArrowDown'&&document.activeElement.id!=='searchReceipts'){e.preventDefault();moveSelection(1);}return;}
+  if(e.key==='ArrowDown'){e.preventDefault();moveSelection(1);return;}
+  if(e.key==='ArrowUp'){e.preventDefault();moveSelection(-1);return;}
+  if(e.key==='Tab'){const inTable=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('table.compact');if(inTable||selectedReceiptId){e.preventDefault();moveSelection(e.shiftKey?-1:1);return;}}
+  if(e.key==='Escape'){selectedReceiptId=null;document.querySelectorAll('table.compact tbody tr').forEach(tr=>tr.classList.remove('selected'));return;}
+  if(!selectedReceiptId)return;
+  const k=e.key.toLowerCase();
+  if(k==='o'||k==='1'||e.key==='ArrowRight'){e.preventDefault();confirmReceipt(selectedReceiptId);return;}
+  if(k==='n'||k==='0'||e.key==='ArrowLeft'||e.key==='Delete'||e.key==='Backspace'){e.preventDefault();deleteReceipt(selectedReceiptId);return;}
+  if(e.key==='Enter'){e.preventDefault();confirmReceipt(selectedReceiptId);return;}
+});
+const DRAFT_SAVE_FIELDS=['rDate','rAmount','rPhone','nPhone','nPharmacy','nOwner','searchReceipts','searchInvoices','sbUrl'];
+  // ---- saveDraft ----
+  // تحفظ ما تكتبه الآن في الحقول كمسودة.
+  //   // حتى إذا حدّثت الصفحة بالخطأ، لا يضيع الإدخال.
+function saveDraft(){try{const d={};DRAFT_SAVE_FIELDS.forEach(id=>{const el=document.getElementById(id);if(el)d[id]=el.value||'';});localStorage.setItem(DRAFT_KEY,JSON.stringify(d));}catch(e){}}
+  // ---- restoreDraft ----
+  // تسترجع المسودة المحفوظة عند فتح الموقع.
+  //   // وتعيد تشغيل البحث الحي إذا كان هناك رقم أو مبلغ.
+function restoreDraft(){try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}');Object.keys(d).forEach(id=>{const el=document.getElementById(id);if(el&&d[id])el.value=d[id];});if(d.rPhone)updateCleanPreview();if(d.rAmount||d.rPhone)liveSearch();}catch(e){}}
+  // ---- bindDraft ----
+  // تربط كل حقل بدالة saveDraft.
+  //   // أي كتابة أو تغيير تُحفظ فورا.
+function bindDraft(){DRAFT_SAVE_FIELDS.forEach(id=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('input',saveDraft);el.addEventListener('change',saveDraft);});window.addEventListener('beforeunload',saveDraft);}
+// ============ 7 - التصدير ============
+  // ---- exportToExcel ----
+  // دالة عامة للتصدير إلى Excel.
+  //   // المدخلات: صفوف + اسم الملف. إذا لم تتوفر مكتبة XLSX، تصدّر CSV بدلا من ذلك.
+function exportToExcel(rows,filename){if(!rows.length){toast('لا توجد بيانات للتصدير');return;}if(window.XLSX){const ws=XLSX.utils.json_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Data');XLSX.writeFile(wb,filename);}else{const keys=Object.keys(rows[0]);const csv=keys.join(',')+'\n'+rows.map(r=>keys.map(k=>'"'+String(r[k]||'').replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob(['\uFEFF'+csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename.replace('.xlsx','.csv');a.click();}}
+  // ---- exportToday ----
+  // تصدير العمليات المؤكدة لليوم فقط.
+function exportToday(){const t=todayStr();const rows=DB.confirmed.filter(c=>{if(!c.confirmed_at)return false;const d=new Date(c.confirmed_at);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')===t;}).map(r=>({date:r.date,pharmacy:r.pharmacy_name,phone:r.phone_cleaned,invoice:r.invoice_id,amount:r.amount,note:r.close_note||''}));exportToExcel(rows,'confirmed_today.xlsx');document.getElementById('exportInfo').textContent='تم تصدير '+rows.length+' عملية لليوم.';}
+  // ---- exportThisMonth ----
+  // تصدير العمليات المؤكدة لهذا الشهر فقط.
+function exportThisMonth(){const now=new Date();const ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');const rows=DB.confirmed.filter(c=>(c.date||'').startsWith(ym)).map(r=>({date:r.date,pharmacy:r.pharmacy_name,phone:r.phone_cleaned,invoice:r.invoice_id,amount:r.amount,note:r.close_note||''}));exportToExcel(rows,'confirmed_month.xlsx');document.getElementById('exportInfo').textContent='تم تصدير '+rows.length+' عملية لهذا الشهر.';}
+  // ---- exportAllConfirmed ----
+  // تصدير كل العمليات المؤكدة.
+function exportAllConfirmed(){const rows=DB.confirmed.map(r=>({date:r.date,pharmacy:r.pharmacy_name,phone:r.phone_cleaned,invoice:r.invoice_id,amount:r.amount,note:r.close_note||''}));exportToExcel(rows,'confirmed_all.xlsx');}
+  // ---- exportDatabase ----
+  // تصدير نسخة احتياطية كاملة من قاعدة البيانات بصيغة JSON.
+  //   // احفظها في مكان آمن، فهي نسختك الاحتياطية.
+function exportDatabase(){const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pharmaDB.json';a.click();}
+  // ---- clearAll ----
+  // مسح كل البيانات بعد تأكيد.
+  //   // لا يمكن التراجع. تُستخدم فقط عند البدء من جديد.
+function clearAll(){if(!confirm('مسح كل البيانات؟ لا يمكن التراجع.'))return;DB={contacts:[],invoices:[],receipts:[],confirmed:[]};saveDB();renderAll();toast('تم المسح');}
+  // ---- copySQL ----
+  // تنسخ كود SQL الخاص بإنشاء الجداول في Supabase.
+  //   // يُلصق مرة واحدة في SQL Editor في Supabase.
+function copySQL(){const txt=document.getElementById('sqlCode').textContent;if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast('تم نسخ SQL'));else toast('انسخ الكود يدويا');}
+let sbClient=null;
+// ============ 8 - Supabase ============
+  // ---- getSbConfig ----
+  // تقرأ إعدادات Supabase المحفوظة في هذا المتصفح فقط.
+  //   // المخرجات: URL والمفتاح. المفتاح لا يظهر أبدا في الصفحة.
+function getSbConfig(){return{url:localStorage.getItem('pharma_sb_url')||'',key:localStorage.getItem('pharma_sb_key')||''};}
+  // ---- setSbUI ----
+  // تحدّث شارة الحالة في الأعلى: محلي أو Supabase.
+  //   // وتحدّث رسالة الحالة في الإدارة.
+function setSbUI(connected,msg){const badge=document.getElementById('dbBadge');const sync=document.getElementById('syncBadge');const st=document.getElementById('sbStatus');if(badge){badge.textContent=connected?'Supabase':'محلي';badge.classList.toggle('off',!connected);}if(sync)sync.style.display=connected?'inline-block':'none';if(st)st.textContent=msg||''; try{ refreshAdminInfo(); }catch(e){} }
+  // ---- initSupabaseFromStorage ----
+  // عند فتح الموقع، تحاول الاتصال بـ Supabase من الإعدادات المحفوظة.
+  //   // إذا نجح اختبار قراءة جدول pharmacies، تظهر متصل.
+async function initSupabaseFromStorage(){const cfg=getSbConfig();const urlEl=document.getElementById('sbUrl');const keyEl=document.getElementById('sbKey');if(urlEl)urlEl.value='';if(!cfg.url||!cfg.key){setSbUI(false,'لم يتم ربط Supabase بعد. أدخل URL والمفتاح في الأعلى.');return;}try{if(window.supabase&&window.supabase.createClient){sbClient=window.supabase.createClient(cfg.url,cfg.key);const {error}=await sbClient.from('pharmacies').select('id').limit(1);if(error)throw error;setSbUI(true,'Supabase متصل.'); loadFromSupabase(); startRealtimeSync(); startPeriodicPull();}else{setSbUI(false,'تعذر تحميل مكتبة Supabase. تحقق من الإنترنت.');}}catch(e){setSbUI(false,'تعذر الاتصال بـ Supabase. تحقق من URL والمفتاح ومن تنفيذ SQL.');}}
+  // ---- saveSupabase ----
+  // تحفظ URL والمفتاح الجديدين ثم تحاول الاتصال فورا.
+  //   // بعد الحفظ، يُخفي صندوق الإدخال ولا يبقي المفتاح ظاهرا.
+async function saveSupabase(){const url=(document.getElementById('sbUrl').value||'').trim();const key=(document.getElementById('sbKey').value||'').trim();if(!url||!key){toast('أدخل URL والمفتاح');return;}localStorage.setItem('pharma_sb_url',url);localStorage.setItem('pharma_sb_key',key);saveDraft();await initSupabaseFromStorage();if(sbClient)toast('تم حفظ إعدادات Supabase'); try{ refreshAdminInfo(); document.getElementById('sbEditBox').style.display='none'; }catch(e){}}
+  // ---- disconnectSupabase ----
+  // تحذف إعدادات Supabase وتعود إلى الوضع المحلي فقط.
+  //   // لا تحذف بياناتك المحلية.
+function disconnectSupabase(){if(!confirm('هل تريد فعلا قطع الاتصال مع Supabase؟\nسيتم مسح رابط ومفتاح Supabase من هذا المتصفح فقط. البيانات المحلية لن تُمسح.')) return; localStorage.removeItem('pharma_sb_url');localStorage.removeItem('pharma_sb_key');sbClient=null;const keyEl=document.getElementById('sbKey');if(keyEl)keyEl.value='';setSbUI(false,'تم التحويل إلى الوضع المحلي.');toast('محلي فقط');}
+  // ---- syncToSupabase ----
+  // ترسل الصيدليات والفواتير إلى Supabase.
+  //   // تُستدعى بعد كل حفظ. إذا لم يكن هناك اتصال، لا تفعل شيئا.
+// ---- syncToSupabase - الدفع الآمن (نفس الوظيفة، بدون تغيير الشكل) ----
+  // ترسل الصيدليات والفواتير والإيصالات والمؤكدة إلى Supabase.
+  // القاعدة الذهبية: مقفولة في أي جهاز = مقفولة في الجميع. قبل الدفع نقرأ القفل من السيستم، حتى لا نرسل paid=false فوق paid=true.
+  // تُستدعى بعد كل حفظ. إذا لم يكن هناك اتصال، لا تفعل شيئا.
+  async function syncToSupabase(){
+    if(!sbClient) return;
     try{
-      const {data: remoteInv} = await supabaseClient.from('invoices').select('id,paid').limit(5000);
-      if(remoteInv && remoteInv.length){
-        const paidMap = {};
-        remoteInv.forEach(x=>{ if(x.paid) paidMap[String(x.id)]=true; });
-        let fixed=false;
-        DB.invoices.forEach(inv=>{ if(paidMap[String(inv.id)] && !inv.paid){ inv.paid=true; fixed=true; } });
-        if(fixed) localStorage.setItem(DB_KEY, JSON.stringify(DB));
+      // خطوة الأمان: اقرأ القفل من السيستم قبل الدفع
+      try{
+        const {data: remoteInv} = await sbClient.from('invoices').select('id,paid').limit(5000);
+        if(remoteInv && remoteInv.length){
+          const paidMap={}; remoteInv.forEach(x=>{ if(x.paid) paidMap[String(x.id)]=true; });
+          let fixed=false;
+          DB.invoices.forEach(inv=>{ if(paidMap[String(inv.id)] && !inv.paid){ inv.paid=true; fixed=true; } });
+          if(fixed){ try{ localStorage.setItem('pharmaDB', JSON.stringify(DB)); }catch(e){} }
+        }
+      }catch(e){}
+      // الصيدليات: الجدول في Supabase يستخدم name، والمحلي يستخدم pharmacy_name - نحافظ على التسميتين كما هما
+      const contacts = DB.contacts.map(c=>({name:c.pharmacy_name, phone_cleaned:c.phone_cleaned, phone_raw:c.phone_raw||'', owner_name:c.owner_name||''}));
+      if(contacts.length) await sbClient.from('pharmacies').upsert(contacts,{onConflict:'phone_cleaned'});
+      const invoices = DB.invoices.map(i=>({id:String(i.id), pharmacy_name:i.pharmacy_name, amount:Number(i.amount), date:i.date, paid:!!i.paid}));
+      if(invoices.length) await sbClient.from('invoices').upsert(invoices,{onConflict:'id'});
+      // الإيصالات والمؤكدة: كانت لا تُدفع من قبل، الآن تُدفع حتى يراها الجهاز الآخر
+      if(DB.receipts.length){
+        const rows = DB.receipts.map(r=>({id:String(r.id), date:r.date, amount:Number(r.amount), phone_raw:r.phone_raw||'', phone_cleaned:r.phone_cleaned||'', pharmacy_name:r.pharmacy_name||'', invoice_id:r.invoice_id||null, match_type:r.match_type||'', status:r.status||'', explanation:r.explanation||''}));
+        await sbClient.from('receipts').upsert(rows,{onConflict:'id'});
+      }
+      if(DB.confirmed.length){
+        const rows = DB.confirmed.map(r=>({id:String(r.id), date:r.date, amount:Number(r.amount), phone_raw:r.phone_raw||'', phone_cleaned:r.phone_cleaned||'', pharmacy_name:r.pharmacy_name||'', invoice_id:r.invoice_id||null, close_note:r.close_note||r.explanation||'', confirmed_at:r.confirmed_at||null}));
+        await sbClient.from('confirmed').upsert(rows,{onConflict:'id'});
       }
     }catch(e){}
-    if(DB.contacts.length){
-      const rows = DB.contacts.slice(0,500).map(c=>({id:c.id && c.id.length>20?c.id:undefined, pharmacy_name:c.pharmacy_name, owner_name:c.owner_name, phone_cleaned:c.phone_cleaned, phone_raw:c.phone_raw}));
-      await supabaseClient.from('pharmacies').upsert(rows, {onConflict:'phone_cleaned'});
-    }
-    if(DB.invoices.length){
-      const rows = DB.invoices.slice(0,1000).map(inv=>({id:String(inv.id), pharmacy_name:inv.pharmacy_name, amount:inv.amount, date:inv.date, paid:inv.paid}));
-      await supabaseClient.from('invoices').upsert(rows, {onConflict:'id'});
-    }
-    const allReceipts = [...DB.receipts, ...DB.confirmed].slice(0,200);
-    if(allReceipts.length){
-      const rows = allReceipts.map(rc=>({id: rc.id && rc.id.length>20?rc.id:undefined, date:rc.date, amount:rc.amount, phone_raw:rc.phone_raw, phone_cleaned:rc.phone_cleaned, pharmacy_name:rc.pharmacy_name, invoice_id:rc.invoice_id||null, match_type:rc.match_type, status:rc.status, confirmed_at:rc.confirmed_at||null}));
-      await supabaseClient.from('receipts').upsert(rows, {onConflict:'id'});
-    }
-  }catch(e){ console.log('Supabase sync failed (will keep local)', e); }
-}
-// ---- startRealtimeSync: الاستماع الفوري للجهاز الآخر ----
-// المقصود: عندما يقفل الجهاز الآخر فاتورة، يصلني التغيير فورا بلا تحديث يدوي.
-// يعمل فقط إذا كان Supabase متصلا. إذا انقطع الإنترنت، لا يحدث شيء، ويبقى المحلي يعمل.
-let _realtimeChannel = null;
-function startRealtimeSync(){
-  if(!supabaseClient || _realtimeChannel) return;
-  try{
-    _realtimeChannel = supabaseClient.channel('pharma-sync')
-      .on('postgres_changes', {event:'*', schema:'public', table:'invoices'}, ()=>{ loadFromSupabase(); })
-      .on('postgres_changes', {event:'*', schema:'public', table:'pharmacies'}, ()=>{ loadFromSupabase(); })
-      .on('postgres_changes', {event:'*', schema:'public', table:'receipts'}, ()=>{ loadFromSupabase(); })
-      .subscribe();
-  }catch(e){ console.log('Realtime not available', e); }
-}
-// ---- startPeriodicPull: سحب دوري احتياطي ----
-// إذا لم يصل Realtime (إنترنت ضعيف)، نسحب كل 30 ثانية. هذا يضمن أن الجهازين يتساويان حتى بلا Realtime.
-let _pullTimer = null;
-function startPeriodicPull(){
-  if(_pullTimer) return;
-  _pullTimer = setInterval(()=>{ if(supabaseClient && navigator.onLine!==false) loadFromSupabase(); }, 30000);
-}
-function copySQL(){
-  const t=document.getElementById('sqlCode').innerText;
-  navigator.clipboard.writeText(t).then(()=>toast('تم نسخ كود SQL'));
-}
-
-// ---------- RENDER ----------
-function renderAll(){
-  const openInv = DB.invoices.filter(x=>!x.paid).length;
-  document.getElementById('cContacts').textContent = DB.contacts.length;
-  document.getElementById('cInvoices').textContent = DB.invoices.length;
-  document.getElementById('cInvoicesOpen').textContent = openInv + ' مفتوحة';
-  document.getElementById('cConfirmed').textContent = DB.confirmed.length;
-  renderReceipts();
-  renderConfirmed();
-  renderContactsList();
-}
-function renderContactsList(){
-  const el=document.getElementById('contactsList');
-  if(!DB.contacts.length){ el.innerHTML='<div class="empty">لا توجد صيدليات بعد. أضف أول حساب من الأعلى.</div>'; return; }
-  let html='<h3>📞 الصيدليات المحفوظة ('+DB.contacts.length+') — اضغط للبحث السريع</h3>';
-  const sorted=[...DB.contacts].sort((a,b)=> (b.created_at||'').localeCompare(a.created_at||'')).slice(0,20);
-  sorted.forEach(c=>{
-    html+='<div class="confirmed-item"><span><b>'+escapeHtml(c.pharmacy_name||c.owner_name)+'</b> — '+escapeHtml(c.owner_name||'')+'<br><span class="muted">'+escapeHtml(c.phone_raw||c.phone_cleaned)+' • نظيف: '+escapeHtml(c.phone_cleaned)+'</span></span><button class="btn btn-outline btn-mini" onclick="usePhone(\''+escapeHtml(c.phone_cleaned)+'\')">استخدام</button></div>';
-  });
-  el.innerHTML=html;
-}
-function usePhone(p){ document.getElementById('rPhone').value=p; document.getElementById('rPhone').focus(); updateCleanPreview(); }
-function escapeHtml(s){ return String(s??'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-
-function renderReceipts(){
-  const q=(document.getElementById('searchReceipts').value||'').trim().toLowerCase();
-  let list=[...DB.receipts].sort((a,b)=> (b.created_at||'').localeCompare(a.created_at||''));
-  if(q){ list=list.filter(r=> (r.pharmacy_name||'').toLowerCase().includes(q) || (r.phone_raw||'').includes(q) || (r.phone_cleaned||'').includes(q) || String(r.amount).includes(q) || (r.invoice_id||'').toLowerCase().includes(q)); }
-  const shown=list.slice(0,10);
-  const total=shown.reduce((s,r)=>s+Number(r.amount||0),0);
-  document.getElementById('total10').textContent = total.toLocaleString('en-US')+' MRU';
-  const el=document.getElementById('receiptsList');
-  if(!shown.length){ el.innerHTML='<div class="empty">لا توجد إيصالات معلّقة.<br>أدخل أول إيصال من الأعلى.</div>'; return; }
-  el.innerHTML = shown.map(r=>{
-    const colorClass = r.status==='Suggested Confirmed' || r.match_type.includes('Phone + Invoice') ? 'green' : (r.status==='Unknown' ? 'red' : 'yellow');
-    const pillClass = colorClass;
-    const pillText = r.status==='Suggested Confirmed' ? 'مقترح مؤكد' : r.status==='Needs Confirmation' ? 'يحتاج تأكيد' : r.status==='Unknown' ? 'مجهول' : r.status;
-    const openInvoicesHtml = r.openInvoices && r.openInvoices.length ? '<div class="explain">🧾 فواتير مفتوحة لهذه الصيدلية:<br>'+r.openInvoices.map(o=>'• '+escapeHtml(o.id)+' — '+Number(o.amount).toLocaleString()+' MRU — '+escapeHtml(o.date||'') ).join('<br>')+'</div>' : '';
-    return '<div class="receipt '+colorClass+'">'
-      +'<div class="receipt-top"><div><div class="amount">'+Number(r.amount).toLocaleString()+' MRU</div><div class="date">'+escapeHtml(r.date||'')+' • '+escapeHtml(r.created_at? new Date(r.created_at).toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'}):'')+'</div></div><span class="pill '+pillClass+'">'+pillText+'</span></div>'
-      +'<div class="grid2">'
-      +'<div><small>الهاتف الخام + النظيف</small><b dir="ltr">'+escapeHtml(r.phone_raw||'')+'</b><br>نظيف: <b dir="ltr">'+escapeHtml(r.phone_cleaned||'')+'</b></div>'
-      +'<div><small>الصيدلية + الفاتورة</small><b>'+escapeHtml(r.pharmacy_name||'— غير معروف —')+'</b><br>فاتورة: '+(r.invoice_id? '<b>'+escapeHtml(r.invoice_id)+'</b>' : '— لا يوجد —')+'</div>'
-      +'</div>'
-      +'<div class="explain '+(colorClass==='green'?'green':colorClass==='red'?'red':'')+'"><b>'+escapeHtml(r.match_type)+'</b> — '+escapeHtml(r.explanation||'')+'</div>'
-      + openInvoicesHtml
-      +'<div class="flex"><button class="btn btn-green btn-small" onclick="confirmReceipt(\''+r.id+'\')">✅ OK تأكيد</button><button class="btn btn-red btn-small" onclick="deleteReceipt(\''+r.id+'\')">❌ NO حذف</button></div>'
-      +'</div>';
-  }).join('');
-}
-function renderConfirmed(){
-  const el=document.getElementById('confirmedList');
-  const list=[...DB.confirmed].sort((a,b)=> (b.confirmed_at||b.created_at||'').localeCompare(a.confirmed_at||a.created_at||'')).slice(0,10);
-  if(!list.length){ el.innerHTML='<div class="empty">لا توجد عمليات مؤكدة بعد.</div>'; return; }
-  el.innerHTML=list.map(c=>{
-    return '<div class="confirmed-item"><span>✅ <b>'+Number(c.amount).toLocaleString()+' MRU</b> — <span dir="ltr">'+escapeHtml(c.phone_raw||c.phone_cleaned||'')+'</span> — '+escapeHtml(c.pharmacy_name||'—')+'<br><span class="muted">'+escapeHtml(c.match_type||'')+' • فاتورة: '+escapeHtml(c.invoice_id||'—')+'</span></span><span class="muted" style="text-align:left;white-space:nowrap">'+fmtDateTime(c.confirmed_at)+'</span></div>';
-  }).join('');
-}
-
-// ---------- TOAST ----------
-let toastTimer;
-function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.style.display='none',2600); }
-
-// ---------- MATCHING LOGIC ----------
-function addReceipt(){
-  const date = document.getElementById('rDate').value || todayStr();
-  const amountRaw = document.getElementById('rAmount').value;
-  const phoneRaw = document.getElementById('rPhone').value.trim();
-  const amount = Number(amountRaw);
-  if(!amount || amount<=0){ toast('أدخل المبلغ أولاً'); document.getElementById('rAmount').focus(); return; }
-  if(!phoneRaw){ toast('أدخل رقم الهاتف'); document.getElementById('rPhone').focus(); return; }
-  const phoneCleaned = clean(phoneRaw);
-
-  let pharmacy_name = '';
-  let invoice_id = null;
-  let match_type = '';
-  let status = '';
-  let explanation = '';
-  let openInvoices = [];
-  let color = '';
-
-  const contact = DB.contacts.find(c=> c.phone_cleaned===phoneCleaned);
-
-  if(contact){
-    pharmacy_name = contact.pharmacy_name || contact.owner_name || '';
-    // Find invoice for same pharmacy, same amount, paid=false
-    const inv = DB.invoices.find(i=> (i.pharmacy_name===pharmacy_name || (contact.pharmacy_name && i.pharmacy_name===contact.pharmacy_name)) && Number(i.amount)===amount && !i.paid );
-    // Also try owner name match if pharmacy mismatch
-    const inv2 = !inv ? DB.invoices.find(i=> i.pharmacy_name===contact.owner_name && Number(i.amount)===amount && !i.paid) : null;
-    const foundInv = inv || inv2;
-    if(foundInv){
-      invoice_id = foundInv.id;
-      match_type = 'Match by Phone + Invoice';
-      status = 'Suggested Confirmed';
-      color='GREEN';
-      explanation = 'تمت مطابقة الهاتف مع الصيدلية "'+pharmacy_name+'" ووجدت فاتورة بنفس المبلغ ('+Number(amount).toLocaleString()+' MRU) رقم '+foundInv.id+'. جاهز للتأكيد.';
-    } else {
-      match_type = 'Match by Phone Only';
-      status = 'Needs Confirmation';
-      color='YELLOW';
-      openInvoices = DB.invoices.filter(i=> (i.pharmacy_name===pharmacy_name) && !i.paid).slice(0,10);
-      explanation = 'تم التعرف على الصيدلية "'+pharmacy_name+'" من الهاتف، لكن لا توجد فاتورة مفتوحة بنفس المبلغ. تحقق قبل التأكيد.';
-      if(openInvoices.length===0) explanation += ' لا توجد فواتير مفتوحة لهذه الصيدلية.';
-    }
-  } else {
-    // Contact NOT found: find invoice with same amount only
-    const inv = DB.invoices.find(i=> Number(i.amount)===amount && !i.paid);
-    if(inv){
-      pharmacy_name = inv.pharmacy_name || '';
-      invoice_id = inv.id;
-      match_type = 'Match by Amount Only';
-      status = 'Needs Confirmation';
-      color='YELLOW';
-      explanation = 'الهاتف غير معروف، لكن وجدت فاتورة بنفس المبلغ لصيدلية "'+pharmacy_name+'" رقم '+inv.id+'. أكّد أن الدفع من هذه الصيدلية قبل التأكيد.';
-    } else {
-      match_type = 'Totally Unknown';
-      status = 'Unknown';
-      color='RED';
-      explanation = 'الهاتف غير مسجّل ولا توجد فاتورة بنفس المبلغ. إيصال مجهول تماماً — أضف الصيدلية أولاً أو تحقق من الرقم.';
-    }
   }
-
-  const receipt = {
-    id: uid(),
-    date: date,
-    amount: amount,
-    phone_raw: phoneRaw,
-    phone_cleaned: phoneCleaned,
-    pharmacy_name: pharmacy_name,
-    invoice_id: invoice_id,
-    match_type: match_type,
-    status: status,
-    confirmed_at: null,
-    created_at: new Date().toISOString(),
-    explanation: explanation,
-    openInvoices: openInvoices,
-    color: color
-  };
-  DB.receipts.unshift(receipt);
-  DB.receipts = DB.receipts.slice(0,50); // keep last 50 only
-  // Save
-  localStorage.setItem(DB_KEY, JSON.stringify(DB));
-  renderAll();
-  syncToSupabase();
-
-  // Clear Amount and Phone after adding
-  document.getElementById('rAmount').value='';
-  document.getElementById('rPhone').value='';
-  document.getElementById('cleanPreview').textContent='';
-  document.getElementById('lastMatchHint').innerHTML = '<b>آخر مطابقة:</b> '+match_type+' — '+explanation;
-  document.getElementById('rAmount').focus();
-  toast('تمت الإضافة: '+match_type);
-}
-
-// ---------- OK / NO ----------
-function confirmReceipt(id){
-  const idx = DB.receipts.findIndex(r=>r.id===id);
-  if(idx===-1) return;
-  const rec = DB.receipts[idx];
-  rec.confirmed_at = new Date().toISOString();
-  rec.status = 'confirmed';
-  // If linked to an invoice, set paid=true
-  if(rec.invoice_id){
-    const inv = DB.invoices.find(i=> String(i.id)===String(rec.invoice_id));
-    if(inv) inv.paid = true;
+  // ---- loadFromSupabase - السحب والدمج الصحيح (إضافة جديدة، بدون تغيير الشكل) ----
+  // المقصود: جلب ما أضافه الجهاز الآخر ودمجه، بلا مسح المحلي.
+  // القواعد: 1) دمج لا استبدال  2) القفل لاصق  3) لا نعيد إيصالا قديما حذفته  4) إذا كان السيستم فارغا والمحلي فيه بيانات، ندفع المحلي
+  // تُستدعى: عند الفتح، كل 30 ثانية، وعند أي تغيير Realtime، ومن زر تحديث من السيستم في الإدارة.
+  let _isPulling=false;
+  let _lastPullAt=localStorage.getItem('pharma_last_pull')||'';
+  async function loadFromSupabase(){
+    if(!sbClient) return;
+    if(_isPulling) return;
+    _isPulling=true;
+    try{
+      const [p,i,r,c] = await Promise.all([
+        sbClient.from('pharmacies').select('*').order('created_at',{ascending:false}).limit(2000),
+        sbClient.from('invoices').select('*').order('date',{ascending:false}).limit(5000),
+        sbClient.from('receipts').select('*').order('created_at',{ascending:false}).limit(2000),
+        sbClient.from('confirmed').select('*').order('confirmed_at',{ascending:false}).limit(2000)
+      ]);
+      let changed=false;
+      if(p.data && p.data.length){
+        const byPhone={}; DB.contacts.forEach(x=>{ if(x.phone_cleaned) byPhone[x.phone_cleaned]=x; });
+        p.data.forEach(x=>{
+          const pc=x.phone_cleaned; if(!pc) return;
+          const name=x.name||x.pharmacy_name||'';
+          if(!byPhone[pc]){ DB.contacts.push({pharmacy_name:name, owner_name:x.owner_name||'', phone_cleaned:pc, phone_raw:x.phone_raw||pc, created_at:x.created_at}); changed=true; }
+          else if(!byPhone[pc].pharmacy_name && name){ byPhone[pc].pharmacy_name=name; changed=true; }
+        });
+      }
+      if(i.data && i.data.length){
+        const byId={}; DB.invoices.forEach(x=>{ byId[String(x.id)]=x; });
+        i.data.forEach(x=>{
+          const id=String(x.id); const remotePaid=!!x.paid;
+          if(!byId[id]){ DB.invoices.push({id:id, pharmacy_name:x.pharmacy_name, amount:Number(x.amount), date:x.date, paid:remotePaid}); changed=true; }
+          else { const local=byId[id]; if(remotePaid && !local.paid){ local.paid=true; changed=true; } }
+        });
+      }
+      if(r.data && r.data.length){
+        const seen={}; [...DB.receipts, ...DB.confirmed].forEach(x=>{ seen[String(x.id)]=true; });
+        r.data.forEach(x=>{
+          if(seen[String(x.id)]) return;
+          if(_lastPullAt && x.created_at && x.created_at <= _lastPullAt) return;
+          DB.receipts.unshift({id:String(x.id), date:x.date, amount:Number(x.amount), phone_raw:x.phone_raw||'', phone_cleaned:x.phone_cleaned||'', pharmacy_name:x.pharmacy_name||'', invoice_id:x.invoice_id||null, match_type:x.match_type||'', status:x.status||'', explanation:x.explanation||'', created_at:x.created_at});
+          changed=true;
+        });
+      }
+      if(c.data && c.data.length){
+        const seen={}; [...DB.receipts, ...DB.confirmed].forEach(x=>{ seen[String(x.id)]=true; });
+        c.data.forEach(x=>{
+          if(seen[String(x.id)]) return;
+          if(_lastPullAt && x.confirmed_at && x.confirmed_at <= _lastPullAt) return;
+          DB.confirmed.unshift({id:String(x.id), date:x.date, amount:Number(x.amount), phone_raw:x.phone_raw||'', phone_cleaned:x.phone_cleaned||'', pharmacy_name:x.pharmacy_name||'', invoice_id:x.invoice_id||null, close_note:x.close_note||'', confirmed_at:x.confirmed_at||null, created_at:x.created_at});
+          changed=true;
+        });
+      }
+      const supabaseEmpty = (!p.data||!p.data.length) && (!i.data||!i.data.length) && (!r.data||!r.data.length) && (!c.data||!c.data.length);
+      if(supabaseEmpty && (DB.contacts.length || DB.invoices.length)){ setTimeout(()=>{ syncToSupabase(); }, 500); }
+      if(changed){ try{ localStorage.setItem('pharmaDB', JSON.stringify(DB)); }catch(e){} try{ renderAll(); }catch(e){} try{ renderContactsList(); }catch(e){} }
+      _lastPullAt = new Date().toISOString();
+      localStorage.setItem('pharma_last_pull', _lastPullAt);
+    }catch(e){ console.log('Supabase load failed - keep local', e); }
+    _isPulling=false;
   }
-  DB.receipts.splice(idx,1);
-  DB.confirmed.unshift(rec);
-  localStorage.setItem(DB_KEY, JSON.stringify(DB));
-  renderAll();
-  syncToSupabase();
-  toast('✅ تم التأكيد ونقل الإيصال إلى المؤكدة');
-}
-function deleteReceipt(id){
-  const rec = DB.receipts.find(r=>r.id===id);
-  if(!rec) return;
-  const msg = "هل تريد حذف هذه المطابقة؟ إذا كانت مطابقة بالهاتف، سيتم حذف الهاتف أيضاً من قاعدة بيانات الهواتف.\n\nDo you want to delete this match? If it was matched by phone, the phone will also be deleted from the phone database.";
-  if(!confirm(msg)) return;
-  // Delete receipt
-  DB.receipts = DB.receipts.filter(r=>r.id!==id);
-  // If type contains "by Phone", also delete contact with same phone
-  if(rec.match_type && rec.match_type.includes('by Phone')){
-    const before = DB.contacts.length;
-    DB.contacts = DB.contacts.filter(c=> c.phone_cleaned !== rec.phone_cleaned);
-    if(DB.contacts.length < before) toast('تم حذف الإيصال وحذف الهاتف من جهات الاتصال');
-    else toast('تم حذف الإيصال');
-  } else {
-    toast('تم حذف الإيصال');
+  // ---- startRealtimeSync + startPeriodicPull - الاستماع الفوري والسحب الدوري (إضافة جديدة، بدون تغيير الشكل) ----
+  let _realtimeChannel=null;
+  function startRealtimeSync(){
+    if(!sbClient || _realtimeChannel) return;
+    try{
+      _realtimeChannel = sbClient.channel('pharma-sync')
+        .on('postgres_changes', {event:'*', schema:'public', table:'invoices'}, ()=>{ loadFromSupabase(); })
+        .on('postgres_changes', {event:'*', schema:'public', table:'pharmacies'}, ()=>{ loadFromSupabase(); })
+        .on('postgres_changes', {event:'*', schema:'public', table:'receipts'}, ()=>{ loadFromSupabase(); })
+        .on('postgres_changes', {event:'*', schema:'public', table:'confirmed'}, ()=>{ loadFromSupabase(); })
+        .subscribe();
+    }catch(e){}
   }
-  localStorage.setItem(DB_KEY, JSON.stringify(DB));
-  renderAll();
-  syncToSupabase();
-}
-
-// ---------- ADD NEW ACCOUNT ----------
-function saveNewAccount(){
-  const phoneRaw = document.getElementById('nPhone').value.trim();
-  const owner = document.getElementById('nOwner').value.trim();
-  const pharmacy = document.getElementById('nPharmacy').value.trim();
-  if(!phoneRaw){ toast('أدخل رقم الهاتف'); return; }
-  if(!owner && !pharmacy){ toast('أدخل اسم المالك أو اسم الصيدلية'); return; }
-  const phoneCleaned = clean(phoneRaw);
-  if(phoneCleaned.length!==8){ if(!confirm('الرقم النظيف ليس 8 أرقام: '+phoneCleaned+' — هل تريد المتابعة؟')) return; }
-  const finalPharmacy = pharmacy || owner;
-  const existing = DB.contacts.find(c=> c.phone_cleaned===phoneCleaned);
-  if(existing){
-    existing.pharmacy_name = finalPharmacy;
-    existing.owner_name = owner || existing.owner_name;
-    existing.phone_raw = phoneRaw;
-    toast('تم تحديث الحساب الموجود لهذا الهاتف');
-  } else {
-    DB.contacts.unshift({ id: uid(), pharmacy_name: finalPharmacy, owner_name: owner, phone_cleaned: phoneCleaned, phone_raw: phoneRaw, created_at: new Date().toISOString() });
-    toast('✅ تم حفظ الحساب الجديد: '+finalPharmacy+' — سيتم التعرف عليه تلقائياً');
+  let _pullTimer=null;
+  function startPeriodicPull(){
+    if(_pullTimer) return;
+    _pullTimer = setInterval(()=>{ if(sbClient && navigator.onLine!==false) loadFromSupabase(); }, 30000);
   }
-  document.getElementById('nPhone').value=''; document.getElementById('nOwner').value=''; document.getElementById('nPharmacy').value=''; document.getElementById('nCleanPreview').textContent='';
-  localStorage.setItem(DB_KEY, JSON.stringify(DB));
-  renderAll();
-  syncToSupabase();
-}
-
-// ---------- INITIAL UPLOAD: INVOICES EXCEL ----------
-document.getElementById('invoicesFile').addEventListener('change', async function(e){
-  const file=e.target.files[0]; if(!file) return;
-  try{
-    const buf=await file.arrayBuffer();
-    const wb=XLSX.read(buf,{type:'array', cellDates:true});
-    const ws=wb.Sheets[wb.SheetNames[0]];
-    const rows=XLSX.utils.sheet_to_json(ws,{header:1, raw:true, defval:''});
-    let imported=0, skipped=0;
-    // Detect header: if first row contains text like invoice / فاتورة / pharmacy, skip it
-    let start=0;
-    if(rows.length && rows[0].some(c=> String(c).toLowerCase().includes('invoice') || String(c).includes('فاتورة') || String(c).toLowerCase().includes('pharmacy') || String(c).includes('صيدلية') || String(c).toLowerCase().includes('amount') || String(c).includes('مبلغ'))){ start=1; }
-    for(let i=start;i<rows.length;i++){
-      const r=rows[i]; if(!r || r.length<2) continue;
-      const id = String(r[0]||'').trim();
-      const pharmacy_name = String(r[1]||'').trim();
-      const amount = Number(String(r[2]).replace(/[, ]/g,''));
-      let dateVal = r[3];
-      let dateStr='';
-      if(dateVal instanceof Date){ dateStr = dateVal.getFullYear()+'-'+String(dateVal.getMonth()+1).padStart(2,'0')+'-'+String(dateVal.getDate()).padStart(2,'0'); }
-      else if(typeof dateVal==='number' && dateVal>30000){ const d=XLSX.SSF.parse_date_code(dateVal); dateStr = d.y+'-'+String(d.m).padStart(2,'0')+'-'+String(d.d).padStart(2,'0'); }
-      else { dateStr = String(dateVal||'').trim().slice(0,10); }
-      if(!id || !pharmacy_name || !amount){ skipped++; continue; }
-      const exists = DB.invoices.find(x=> String(x.id)===id);
-      if(exists){ exists.pharmacy_name=pharmacy_name; exists.amount=amount; exists.date=dateStr||exists.date; }
-      else { DB.invoices.push({id:id, pharmacy_name:pharmacy_name, amount:amount, date:dateStr||todayStr(), paid:false}); }
-      imported++;
-    }
-    localStorage.setItem(DB_KEY, JSON.stringify(DB)); renderAll(); syncToSupabase();
-    document.getElementById('invoicesPreview').innerHTML='✅ تم استيراد <b>'+imported+'</b> فاتورة. تم تخطي '+skipped+' سطر غير صالح. إجمالي الفواتير الآن: <b>'+DB.invoices.length+'</b>';
-    toast('تم استيراد '+imported+' فاتورة');
-    e.target.value='';
-  }catch(err){ alert('خطأ في قراءة ملف الفواتير: '+err.message); }
+document.getElementById('rPhone').addEventListener('input',function(){updateCleanPreview();liveSearch();saveDraft();});
+document.getElementById('nPhone').addEventListener('input',function(){updateNewPreview();saveDraft();});
+document.getElementById('nPharmacy').addEventListener('input',saveDraft);
+document.getElementById('nOwner').addEventListener('input',saveDraft);
+document.getElementById('rAmount').addEventListener('input',function(){liveSearch();saveDraft();});
+document.getElementById('rDate').addEventListener('change',function(){liveSearch();renderReceipts();saveDraft();});
+document.getElementById('rPhone').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addReceipt();setTimeout(()=>{document.getElementById('rAmount').focus();},80);}});
+document.getElementById('rAmount').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addReceipt();setTimeout(()=>{document.getElementById('rAmount').focus();},80);}});
+document.getElementById('contactsFile').addEventListener('change',function(e){
+  const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=function(){try{const text=reader.result;const lines=String(text).split(/\r?\n/).filter(l=>l.trim());let added=0,skipped=0;lines.slice(1).forEach(line=>{const parts=line.split(',').map(s=>s.trim().replace(/^"|"$/g,''));let pharm='',phone='';if(parts.length>=2){if(/^[0-9+\s]+$/.test(parts[0])){phone=parts[0];pharm=parts[1];}else{pharm=parts[0];phone=parts[1];}if(parts.length>=3&&/^[0-9+\s]+$/.test(parts[1])){pharm=parts[2];phone=parts[1];}}if(!pharm||!phone){skipped++;return;}const pc=clean(phone);if(!pc||DB.contacts.some(c=>c.phone_cleaned===pc)){skipped++;return;}DB.contacts.push({pharmacy_name:pharm,phone_cleaned:pc,phone_raw:phone,owner_name:''});added++;});saveDB();renderAll();syncToSupabase();document.getElementById('contactsPreview').textContent='تمت إضافة '+added+' — تم تخطي '+skipped+' (مكرر أو ناقص).';toast('تم رفع جهات الاتصال');}catch(err){toast('تعذر قراءة الملف');}};reader.readAsText(file,'UTF-8');e.target.value='';
+});
+document.getElementById('invoicesFile').addEventListener('change',function(e){
+  const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=function(ev){try{let rows=[];if(file.name.toLowerCase().endsWith('.csv')){const text=ev.target.result;const lines=String(text).split(/\r?\n/).filter(l=>l.trim());rows=lines.slice(1).map(l=>l.split(',').map(s=>s.trim().replace(/^"|"$/g,'')));}else{const data=new Uint8Array(ev.target.result);const wb=XLSX.read(data,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{header:1});rows=rows.slice(1);}let added=0,updated=0;rows.forEach(r=>{if(!r||r.length<3)return;const id=String(r[0]||'').trim();const pharm=String(r[1]||'').trim();const amt=Number(r[2]);let d=String(r[3]||'').trim();if(!id||!pharm||!amt)return;if(d.includes('/')){const p=d.split('/');if(p.length===3)d=p[2]+'-'+p[1].padStart(2,'0')+'-'+p[0].padStart(2,'0');}const ex=DB.invoices.find(x=>String(x.id)===id);if(ex){ex.pharmacy_name=pharm;ex.amount=amt;ex.date=d||ex.date;updated++;}else{DB.invoices.push({id:id,pharmacy_name:pharm,amount:amt,date:d||todayStr(),paid:false});added++;}});DB.invoices.sort((a,b)=>(a.date||'').localeCompare(b.date||''));saveDB();renderAll();syncToSupabase();document.getElementById('invoicesPreview').textContent='تمت إضافة '+added+' فاتورة جديدة — تحديث '+updated+' فاتورة موجودة. الإجمالي: '+DB.invoices.length;toast('تم رفع الفواتير');}catch(err){toast('تعذر قراءة ملف الفواتير');}};if(file.name.toLowerCase().endsWith('.csv'))reader.readAsText(file,'UTF-8');else reader.readAsArrayBuffer(file);e.target.value='';
 });
 
-// ---------- INITIAL UPLOAD: CONTACTS CSV ----------
-document.getElementById('contactsFile').addEventListener('change', async function(e){
-  const file=e.target.files[0]; if(!file) return;
-  try{
-    const text=await file.text();
-    const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>0);
-    let imported=0, updated=0;
-    // Detect header
-    let start=0;
-    if(lines.length && (lines[0].toLowerCase().includes('owner') || lines[0].includes('مالك') || lines[0].toLowerCase().includes('phone') || lines[0].includes('هاتف') || lines[0].toLowerCase().includes('name'))) start=1;
-    for(let i=start;i<lines.length;i++){
-      const line=lines[i];
-      // CSV parse simple: split by , or ; but respect quotes
-      const parts=parseCSVLine(line);
-      if(parts.length<2) continue;
-      const owner = (parts[0]||'').trim();
-      const phoneRaw = (parts[1]||'').trim();
-      const pharmacy = (parts[2]||'').trim() || owner;
-      if(!phoneRaw) continue;
-      const phoneCleaned=clean(phoneRaw);
-      if(!phoneCleaned) continue;
-      const exists=DB.contacts.find(c=>c.phone_cleaned===phoneCleaned);
-      if(exists){ exists.owner_name=owner||exists.owner_name; exists.pharmacy_name=pharmacy||exists.pharmacy_name; exists.phone_raw=phoneRaw; updated++; }
-      else { DB.contacts.push({id:uid(), pharmacy_name:pharmacy, owner_name:owner, phone_cleaned:phoneCleaned, phone_raw:phoneRaw, created_at:new Date().toISOString()}); imported++; }
-    }
-    localStorage.setItem(DB_KEY, JSON.stringify(DB)); renderAll(); syncToSupabase();
-    document.getElementById('contactsPreview').innerHTML='✅ تم استيراد <b>'+imported+'</b> جهة جديدة، تحديث <b>'+updated+'</b>. إجمالي جهات الاتصال: <b>'+DB.contacts.length+'</b>';
-    toast('تم استيراد '+imported+' جهة اتصال');
-    e.target.value='';
-  }catch(err){ alert('خطأ في قراءة ملف جهات الاتصال: '+err.message); }
+// ---- إدارة مقفلة ----
+let adminTapCount=0; let adminTapTimer=null;
+// ============ 9 - الإدارة المقفلة ============
+  // ---- getAdminPin ----
+  // تُرجع رمز الإدارة المحفوظ.
+  //   // الافتراضي 1234 إذا لم يغيّره المستخدم.
+function getAdminPin(){ return localStorage.getItem('pharma_admin_pin') || '1234'; }
+  // ---- adminTap ----
+  // تعدّ ضغطات العنوان.
+  //   // إذا ضغطت 5 مرات خلال 1.5 ثانية، تفتح صفحة الإدارة.
+function adminTap(){
+  adminTapCount++;
+  clearTimeout(adminTapTimer);
+  adminTapTimer=setTimeout(()=>{adminTapCount=0;},1500);
+  if(adminTapCount>=5){ adminTapCount=0; showView('settings'); setTimeout(()=>{ const el=document.getElementById('adminPinInput'); if(el) el.focus(); },100); }
+}
+  // ---- unlockAdmin ----
+  // تتحقق من الرمز وتفتح لوحة الإدارة إذا كان صحيحا.
+function unlockAdmin(){
+  const v=(document.getElementById('adminPinInput').value||'').trim();
+  if(v===getAdminPin()){
+    document.getElementById('adminLockCard').style.display='none';
+    document.getElementById('adminPanel').style.display='block';
+    document.getElementById('adminPinInput').value='';
+    document.getElementById('adminLockMsg').textContent='';
+    refreshAdminInfo();
+    toast('تم فتح الإدارة');
+  } else {
+    document.getElementById('adminLockMsg').textContent='الرمز غير صحيح.';
+    toast('الرمز غير صحيح');
+  }
+}
+  // ---- lockAdmin ----
+  // تقفل لوحة الإدارة وتخفي صندوق إعدادات Supabase.
+function lockAdmin(){
+  document.getElementById('adminLockCard').style.display='block';
+  document.getElementById('adminPanel').style.display='none';
+  document.getElementById('sbEditBox').style.display='none';
+  document.getElementById('adminPinInput').value='';
+  toast('تم قفل الإدارة');
+}
+  // ---- refreshAdminInfo ----
+  // تحدّث معلومات الإدارة: الحالة، ورابط Supabase مقنّع.
+  //   // الرابط يظهر أول 6 أحرف فقط + نقاط، لا يظهر كاملا ولا يظهر المفتاح.
+function refreshAdminInfo(){
+  const cfg=getSbConfig();
+  const state=document.getElementById('sbStateLabel');
+  const masked=document.getElementById('sbUrlMasked');
+  const st=document.getElementById('sbStatusAdmin');
+  if(state) state.textContent = (cfg.url && cfg.key) ? (sbClient ? 'متصل' : 'محفوظ، بانتظار الاتصال') : 'محلي';
+  if(masked) masked.textContent = cfg.url ? cfg.url.replace('https://','').slice(0,6)+'••••.supabase.co' : '—';
+  if(st) st.textContent = cfg.url ? 'تم حفظ إعدادات الاتصال في هذا المتصفح فقط.' : 'لم يتم حفظ إعدادات الاتصال بعد.';
+  const urlEl=document.getElementById('sbUrl');
+  if(urlEl && cfg.url) urlEl.value=cfg.url;
+}
+  // ---- toggleSbEdit ----
+  // تُظهر أو تخفي صندوق تعديل إعدادات الاتصال.
+function toggleSbEdit(){
+  const b=document.getElementById('sbEditBox');
+  if(!b) return;
+  const show = b.style.display==='none';
+  b.style.display = show ? 'block' : 'none';
+  if(show){ const urlEl=document.getElementById('sbUrl'); const cfg=getSbConfig(); if(urlEl && cfg.url) urlEl.value=cfg.url; }
+}
+  // ---- changePin ----
+  // تغيّر رمز الإدارة.
+  //   // تطلب الرمز الجديد مرتين للتأكيد.
+function changePin(){
+  const a=(document.getElementById('newPin1').value||'').trim();
+  const b=(document.getElementById('newPin2').value||'').trim();
+  if(a.length<4){ toast('الرمز يجب أن يكون 4 أرقام على الأقل'); return; }
+  if(a!==b){ toast('التأكيد غير مطابق'); return; }
+  localStorage.setItem('pharma_admin_pin', a);
+  document.getElementById('newPin1').value=''; document.getElementById('newPin2').value='';
+  toast('تم تغيير الرمز');
+}
+  // ---- clearAllProtected ----
+  // مسح كل البيانات لكن بعد إدخال رمز الإدارة.
+  //   // حماية إضافية حتى لا يمسحها أحد بالخطأ.
+function clearAllProtected(){
+  const pin=prompt('أدخل رمز الإدارة لتأكيد المسح:');
+  if(pin!==getAdminPin()){ toast('الرمز غير صحيح'); return; }
+  clearAll();
+}
+document.addEventListener('keydown', function(e){
+  if(e.key==='Enter'){
+    const pinEl=document.getElementById('adminPinInput');
+    if(pinEl && document.activeElement===pinEl){ e.preventDefault(); unlockAdmin(); }
+  }
 });
-function parseCSVLine(line){
-  const res=[]; let cur=''; let inQ=false;
-  for(let i=0;i<line.length;i++){ const ch=line[i]; if(ch==='"'){ inQ=!inQ; } else if((ch===','||ch===';') && !inQ){ res.push(cur); cur=''; } else cur+=ch; }
-  res.push(cur); return res.map(s=>s.trim().replace(/^"|"$/g,''));
-}
 
-// ---------- EXPORTS ----------
-function exportConfirmedRows(rows, filename){
-  const header = ['Date','Amount','Phone','Pharmacy Name','Invoice ID','Match Type','Confirmed At'];
-  const data = rows.map(r=>[r.date||'', Number(r.amount||0), r.phone_raw||r.phone_cleaned||'', r.pharmacy_name||'', r.invoice_id||'', r.match_type||'', r.confirmed_at||'']);
-  const ws = XLSX.utils.aoa_to_sheet([header, ...data]);
-  ws['!cols']=[{wch:12},{wch:12},{wch:18},{wch:28},{wch:16},{wch:26},{wch:22}];
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'Confirmed');
-  XLSX.writeFile(wb, filename);
-}
-function exportToday(){
-  const t=todayStr();
-  const rows = DB.confirmed.filter(c=> (c.confirmed_at||'').slice(0,10)===t || (c.date===t && c.confirmed_at && c.confirmed_at.slice(0,10)===t) || (c.confirmed_at && new Date(c.confirmed_at).toISOString().slice(0,10)===t) );
-  // Simpler: use confirmed_at date in local
-  const rows2 = DB.confirmed.filter(c=>{
-    if(!c.confirmed_at) return false;
-    const d=new Date(c.confirmed_at); const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); return ds===t;
-  });
-  const [y,m,d]=t.split('-');
-  const filename='confirmed_'+d+'-'+m+'-'+y+'.xlsx';
-  if(!rows2.length){ toast('لا توجد عمليات مؤكدة اليوم'); return; }
-  exportConfirmedRows(rows2, filename);
-  document.getElementById('exportInfo').textContent='تم تصدير '+rows2.length+' عملية مؤكدة اليوم • '+filename+' • المجموع: '+rows2.reduce((s,r)=>s+Number(r.amount||0),0).toLocaleString()+' MRU';
-  toast('تم تصدير اليوم: '+rows2.length+' عملية');
-}
-function exportThisMonth(){
-  const now=new Date(); const ym = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
-  const rows = DB.confirmed.filter(c=>{ if(!c.confirmed_at) return false; const d=new Date(c.confirmed_at); const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); return ds===ym; });
-  const filename='confirmed_'+String(now.getMonth()+1).padStart(2,'0')+'-'+now.getFullYear()+'.xlsx';
-  if(!rows.length){ toast('لا توجد عمليات مؤكدة هذا الشهر'); return; }
-  exportConfirmedRows(rows, filename);
-  document.getElementById('exportInfo').textContent='تم تصدير '+rows.length+' عملية مؤكدة هذا الشهر • '+filename;
-  toast('تم تصدير هذا الشهر: '+rows.length+' عملية');
-}
-function exportAllConfirmed(){
-  if(!DB.confirmed.length){ toast('لا توجد عمليات مؤكدة'); return; }
-  exportConfirmedRows([...DB.confirmed].sort((a,b)=>(b.confirmed_at||'').localeCompare(a.confirmed_at||'')), 'confirmed_all.xlsx');
-  toast('تم تصدير كل المؤكد: '+DB.confirmed.length+' عملية');
-}
-function exportDatabase(){
-  const wb=XLSX.utils.book_new();
-  const cHeader=['pharmacy_name','owner_name','phone_cleaned','phone_raw','created_at'];
-  const cData=DB.contacts.map(c=>[c.pharmacy_name||'',c.owner_name||'',c.phone_cleaned||'',c.phone_raw||'',c.created_at||'']);
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([cHeader,...cData]), 'pharmacies');
-  const iHeader=['id','pharmacy_name','amount','date','paid'];
-  const iData=DB.invoices.map(x=>[x.id,x.pharmacy_name||'',x.amount,x.date||'',x.paid?'TRUE':'FALSE']);
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([iHeader,...iData]), 'invoices');
-  const rHeader=['id','date','amount','phone_raw','phone_cleaned','pharmacy_name','invoice_id','match_type','status','confirmed_at','created_at'];
-  const rData=DB.receipts.map(x=>[x.id,x.date||'',x.amount,x.phone_raw||'',x.phone_cleaned||'',x.pharmacy_name||'',x.invoice_id||'',x.match_type||'',x.status||'',x.confirmed_at||'',x.created_at||'']);
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([rHeader,...rData]), 'receipts');
-  const cfData=DB.confirmed.map(x=>[x.id,x.date||'',x.amount,x.phone_raw||'',x.phone_cleaned||'',x.pharmacy_name||'',x.invoice_id||'',x.match_type||'',x.status||'',x.confirmed_at||'',x.created_at||'']);
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([rHeader,...cfData]), 'confirmed');
-  XLSX.writeFile(wb, 'pharmaDB_export_'+todayStr()+'.xlsx');
-  toast('تم تصدير قاعدة البيانات كاملة');
-}
-function clearAll(){
-  if(!confirm('هل أنت متأكد؟ سيتم حذف كل البيانات: جهات الاتصال + الفواتير + الإيصالات + المؤكدة.')) return;
-  if(!confirm('تأكيد أخير: حذف نهائي لكل البيانات؟')) return;
-  DB={contacts:[],invoices:[],receipts:[],confirmed:[]};
-  localStorage.setItem(DB_KEY, JSON.stringify(DB));
-  renderAll();
-  toast('تم مسح كل البيانات');
-}
-function downloadInvoicesTemplate(){
-  const ws=XLSX.utils.aoa_to_sheet([['invoice_id','pharmacy_name','amount','date'],['FAC-001','صيدلية النور',12500,'2026-12-14'],['FAC-002','صيدلية الشفاء',8300,'2026-12-13']]);
-  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Invoices'); XLSX.writeFile(wb,'invoices_template.xlsx');
-}
-function downloadContactsTemplate(){
-  const blob=new Blob(['Owner Name,Phone,Pharmacy Name\nأحمد ولد محمد,36541234,صيدلية النور\nمريم منت علي,41234567,صيدلية الشفاء\n'],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='contacts_template.csv'; a.click();
-}
-
-// ---------- INPUT HANDLERS ----------
-function updateCleanPreview(){
-  const v=document.getElementById('rPhone').value;
-  document.getElementById('cleanPreview').textContent = v.trim() ? 'رقم نظيف: '+clean(v)+'  •  مثال: +222 36541234 → 36541234' : '';
-}
-function updateNewCleanPreview(){
-  const v=document.getElementById('nPhone').value;
-  document.getElementById('nCleanPreview').textContent = v.trim() ? 'رقم نظيف: '+clean(v) : '';
-}
-document.getElementById('rPhone').addEventListener('input', updateCleanPreview);
-document.getElementById('nPhone').addEventListener('input', updateNewCleanPreview);
-document.getElementById('rPhone').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); addReceipt(); } });
-document.getElementById('rAmount').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('rPhone').focus(); } });
-document.getElementById('nPhone').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); saveNewAccount(); } });
-
-// ---------- INIT ----------
 loadDB();
-document.getElementById('rDate').value = todayStr();
+if(!document.getElementById('rDate').value)document.getElementById('rDate').value=todayStr();
+bindDraft();restoreDraft();
+if(!document.getElementById('rDate').value)document.getElementById('rDate').value=todayStr();
+try{const lv=localStorage.getItem('pharma_last_view');if(lv)showView(lv);}catch(e){}
+try{setTableMode(tableMode);}catch(e){}
 initSupabaseFromStorage();
 renderAll();
-testClean();
 </script>
 </body>
 </html>
