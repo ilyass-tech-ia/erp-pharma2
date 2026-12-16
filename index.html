@@ -1,23 +1,3 @@
-<!-- ============================================================
-  ERP Pharma - Collections | ai 1
-  ------------------------------------------------------------
-  ملف واحد: index.html
-  - HTML : هيكل الواجهات
-  - CSS  : التصميم داخل <style>
-/* ============================================================
-   CSS: التصميم فقط - لا يغيّر المنطق
-   - .topbar : الشريط العلوي
-   - #sidebar : القائمة الجانبية
-   - .card / .btn / .counter : البطاقات والأزرار والعدادات
-   - table.compact : جدول الإيصالات
-   لتغيير الألوان عدّل هنا فقط، لا تلمس JavaScript.
-   ============================================================ */
-  - JS   : كل المنطق داخل <script> في الأسفل
-  - التعليقات في هذا الملف للمراجعة والتطوير اليدوي فقط،
-    لا تظهر للمستخدم داخل الموقع.
-  - لا تضع المفتاح في هذا الملف أبدا.
-  - للتعديل: ابحث عن اسم الدالة بالتعليق ---- اسم الدالة ----
-  ============================================================ -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -25,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>ERP Pharma - Collections | التحصيل</title>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#f2f3f5;font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:#1c1c1c;font-size:14px;line-height:1.5}
@@ -629,7 +609,7 @@ function setSbUI(connected,msg){const badge=document.getElementById('dbBadge');c
   // ---- initSupabaseFromStorage ----
   // عند فتح الموقع، تحاول الاتصال بـ Supabase من الإعدادات المحفوظة.
   //   // إذا نجح اختبار قراءة جدول pharmacies، تظهر متصل.
-async function initSupabaseFromStorage(){const cfg=getSbConfig();const urlEl=document.getElementById('sbUrl');const keyEl=document.getElementById('sbKey');if(urlEl && cfg.url)urlEl.value=cfg.url;if(!cfg.url||!cfg.key){setSbUI(false,'لم يتم ربط Supabase بعد. أدخل URL والمفتاح في الأعلى.');return;}try{if(window.supabase&&window.supabase.createClient){sbClient=window.supabase.createClient(cfg.url,cfg.key);const {error}=await sbClient.from('pharmacies').select('id').limit(1);if(error)throw error;setSbUI(true,'Supabase متصل.'); loadFromSupabase(); startRealtimeSync(); startPeriodicPull();}else{setSbUI(false,'تعذر تحميل مكتبة Supabase. تحقق من الإنترنت.');}}catch(e){let reason=''; try{ reason = (e && e.message) ? ' - ' + e.message : ''; }catch(_){} setSbUI(false,'تعذر الاتصال بـ Supabase. تحقق من URL والمفتاح ومن تنفيذ SQL.' + reason);}}
+async function initSupabaseFromStorage(){const cfg=getSbConfig();const urlEl=document.getElementById('sbUrl');const keyEl=document.getElementById('sbKey');if(urlEl && cfg.url)urlEl.value=cfg.url;if(!cfg.url||!cfg.key){setSbUI(false,'لم يتم ربط Supabase بعد. أدخل URL والمفتاح في الأعلى.');return;}try{if(window.supabase&&window.supabase.createClient){sbClient=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});const {error}=await sbClient.from('pharmacies').select('id').limit(1);if(error)throw error;setSbUI(true,'Supabase متصل.'); loadFromSupabase(); startRealtimeSync(); startPeriodicPull();}else{setSbUI(false,'تعذر تحميل مكتبة Supabase. تحقق من الإنترنت.');}}catch(e){let reason=''; try{ reason = (e && e.message) ? ' - ' + e.message : ''; }catch(_){} let msg='تعذر الاتصال بـ Supabase. تحقق من URL والمفتاح ومن تنفيذ SQL.' + reason; if(reason.includes('Failed to fetch')){ msg='تعذر الوصول إلى خادم Supabase (Failed to fetch) - المفتاح والرابط محفوظان، لكن المتصفح لم يصل إلى الخادم. جرّب تحديث الصفحة بـ Ctrl+F5.'; } setSbUI(false,msg);}}
   // ---- saveSupabase ----
   // تحفظ URL والمفتاح الجديدين ثم تحاول الاتصال فورا.
   //   // بعد الحفظ، يُخفي صندوق الإدخال ولا يبقي المفتاح ظاهرا.
