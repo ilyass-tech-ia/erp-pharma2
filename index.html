@@ -227,7 +227,7 @@ table.compact .actions{white-space:nowrap}
       <div class="flex" style="margin-top:12px"><button class="btn btn-blue" onclick="toggleSbEdit()">تغيير إعدادات الاتصال</button><button class="btn btn-outline" onclick="lockAdmin()">قفل الإدارة</button></div>
       <div id="sbEditBox" style="display:none;margin-top:12px">
         <label>Supabase URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co" autocomplete="off">
-        <label>Supabase Anon Key (القابل للنشر فقط)</label><input id="sbKey" placeholder="الصق المفتاح الجديد هنا" type="password" autocomplete="off">
+        <label>Supabase Anon Key (القابل للنشر فقط)</label><div style="font-size:11px;color:#059669;margin-top:4px">إصلاح الرابط: v2 - الرابط لا يُمسح بعد الآن</div><input id="sbKey" placeholder="الصق المفتاح الجديد هنا" type="password" autocomplete="off">
         <div class="flex" style="margin-top:12px"><button class="btn btn-blue" onclick="saveSupabase()">حفظ واتصال</button><button class="btn btn-outline" onclick="disconnectSupabase()">محلي فقط</button></div>
         <p class="muted" style="margin-top:8px">المفتاح القديم لا يظهر أبدا. لتغييره الصق الجديد هنا. لا تستخدم المفتاح السري.</p>
       </div>
@@ -577,7 +577,7 @@ document.addEventListener('keydown',function(e){
   if(k==='n'||k==='0'||e.key==='ArrowLeft'||e.key==='Delete'||e.key==='Backspace'){e.preventDefault();deleteReceipt(selectedReceiptId);return;}
   if(e.key==='Enter'){e.preventDefault();confirmReceipt(selectedReceiptId);return;}
 });
-const DRAFT_SAVE_FIELDS=['rDate','rAmount','rPhone','nPhone','nPharmacy','nOwner','searchReceipts','searchInvoices','sbUrl'];
+const DRAFT_SAVE_FIELDS=['rDate','rAmount','rPhone','nPhone','nPharmacy','nOwner','searchReceipts','searchInvoices'];
   // ---- saveDraft ----
   // تحفظ ما تكتبه الآن في الحقول كمسودة.
   //   // حتى إذا حدّثت الصفحة بالخطأ، لا يضيع الإدخال.
@@ -629,11 +629,11 @@ function setSbUI(connected,msg){const badge=document.getElementById('dbBadge');c
   // ---- initSupabaseFromStorage ----
   // عند فتح الموقع، تحاول الاتصال بـ Supabase من الإعدادات المحفوظة.
   //   // إذا نجح اختبار قراءة جدول pharmacies، تظهر متصل.
-async function initSupabaseFromStorage(){const cfg=getSbConfig();const urlEl=document.getElementById('sbUrl');const keyEl=document.getElementById('sbKey');if(urlEl)urlEl.value='';if(!cfg.url||!cfg.key){setSbUI(false,'لم يتم ربط Supabase بعد. أدخل URL والمفتاح في الأعلى.');return;}try{if(window.supabase&&window.supabase.createClient){sbClient=window.supabase.createClient(cfg.url,cfg.key);const {error}=await sbClient.from('pharmacies').select('id').limit(1);if(error)throw error;setSbUI(true,'Supabase متصل.'); loadFromSupabase(); startRealtimeSync(); startPeriodicPull();}else{setSbUI(false,'تعذر تحميل مكتبة Supabase. تحقق من الإنترنت.');}}catch(e){setSbUI(false,'تعذر الاتصال بـ Supabase. تحقق من URL والمفتاح ومن تنفيذ SQL.');}}
+async function initSupabaseFromStorage(){const cfg=getSbConfig();const urlEl=document.getElementById('sbUrl');const keyEl=document.getElementById('sbKey');if(urlEl && cfg.url)urlEl.value=cfg.url;if(!cfg.url||!cfg.key){setSbUI(false,'لم يتم ربط Supabase بعد. أدخل URL والمفتاح في الأعلى.');return;}try{if(window.supabase&&window.supabase.createClient){sbClient=window.supabase.createClient(cfg.url,cfg.key);const {error}=await sbClient.from('pharmacies').select('id').limit(1);if(error)throw error;setSbUI(true,'Supabase متصل.'); loadFromSupabase(); startRealtimeSync(); startPeriodicPull();}else{setSbUI(false,'تعذر تحميل مكتبة Supabase. تحقق من الإنترنت.');}}catch(e){let reason=''; try{ reason = (e && e.message) ? ' - ' + e.message : ''; }catch(_){} setSbUI(false,'تعذر الاتصال بـ Supabase. تحقق من URL والمفتاح ومن تنفيذ SQL.' + reason);}}
   // ---- saveSupabase ----
   // تحفظ URL والمفتاح الجديدين ثم تحاول الاتصال فورا.
   //   // بعد الحفظ، يُخفي صندوق الإدخال ولا يبقي المفتاح ظاهرا.
-async function saveSupabase(){const url=(document.getElementById('sbUrl').value||'').trim();const key=(document.getElementById('sbKey').value||'').trim();if(!url||!key){toast('أدخل URL والمفتاح');return;}localStorage.setItem('pharma_sb_url',url);localStorage.setItem('pharma_sb_key',key);saveDraft();await initSupabaseFromStorage();if(sbClient)toast('تم حفظ إعدادات Supabase'); try{ refreshAdminInfo(); document.getElementById('sbEditBox').style.display='none'; }catch(e){}}
+async function saveSupabase(){let url=(document.getElementById('sbUrl').value||'').trim().replace(/\s+/g,'');let key=(document.getElementById('sbKey').value||'').trim().replace(/\s+/g,'');if(!url||!key){toast('أدخل URL والمفتاح');return;}if(key.startsWith('sb_secret_')){toast('هذا مفتاح سري Secret - لا تضعه هنا. استخدم Publishable فقط الذي يبدأ بـ sb_publishable_');return;}if(!url.startsWith('http')){toast('الرابط يجب أن يبدأ بـ https://');return;}if(url.endsWith('/'))url=url.slice(0,-1);localStorage.setItem('pharma_sb_url',url);localStorage.setItem('pharma_sb_key',key);saveDraft();await initSupabaseFromStorage();try{const uEl=document.getElementById('sbUrl'); if(uEl) uEl.value=url;}catch(e){}if(sbClient)toast('تم حفظ إعدادات Supabase'); try{ refreshAdminInfo(); const st=(document.getElementById('sbStatus')?.textContent||''); const ok = st.includes('متصل'); if(ok){ document.getElementById('sbEditBox').style.display='none'; } }catch(e){}}
   // ---- disconnectSupabase ----
   // تحذف إعدادات Supabase وتعود إلى الوضع المحلي فقط.
   //   // لا تحذف بياناتك المحلية.
@@ -821,7 +821,8 @@ function refreshAdminInfo(){
   if(masked) masked.textContent = cfg.url ? cfg.url.replace('https://','').slice(0,6)+'••••.supabase.co' : '—';
   if(st) st.textContent = cfg.url ? 'تم حفظ إعدادات الاتصال في هذا المتصفح فقط.' : 'لم يتم حفظ إعدادات الاتصال بعد.';
   const urlEl=document.getElementById('sbUrl');
-  if(urlEl && cfg.url) urlEl.value=cfg.url;
+  // لا تعبث بما يكتبه المستخدم: املأ الحقل فقط إذا كان فارغا وليس في وضع الكتابة
+  if(urlEl && cfg.url && !urlEl.value && document.activeElement!==urlEl) urlEl.value=cfg.url;
 }
   // ---- toggleSbEdit ----
   // تُظهر أو تخفي صندوق تعديل إعدادات الاتصال.
@@ -830,7 +831,7 @@ function toggleSbEdit(){
   if(!b) return;
   const show = b.style.display==='none';
   b.style.display = show ? 'block' : 'none';
-  if(show){ const urlEl=document.getElementById('sbUrl'); const cfg=getSbConfig(); if(urlEl && cfg.url) urlEl.value=cfg.url; }
+  if(show){ const urlEl=document.getElementById('sbUrl'); const cfg=getSbConfig(); if(urlEl && cfg.url && !urlEl.value) urlEl.value=cfg.url; }
 }
   // ---- changePin ----
   // تغيّر رمز الإدارة.
